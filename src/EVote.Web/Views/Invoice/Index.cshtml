@@ -1,0 +1,91 @@
+@model IEnumerable<EVote.Application.DTOs.InvoiceDtos.InvoiceDto>
+
+@{
+    ViewData["Title"] = "Invoices";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Invoices</h1>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Create New Invoice
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <ul class="nav nav-tabs card-header-tabs">
+                <li class="nav-item">
+                    <a class="nav-link active" asp-action="Index">All Invoices</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-action="Pending">Pending Payments</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-action="Overdue">Overdue</a>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped" id="invoicesTable">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.InvoiceNumber)</th>
+                        <th>@Html.DisplayNameFor(model => model.CompanyName)</th>
+                        <th>@Html.DisplayNameFor(model => model.Title)</th>
+                        <th>@Html.DisplayNameFor(model => model.TotalAmount)</th>
+                        <th>@Html.DisplayNameFor(model => model.AmountPaid)</th>
+                        <th>@Html.DisplayNameFor(model => model.AmountDue)</th>
+                        <th>@Html.DisplayNameFor(model => model.DueDate)</th>
+                        <th>@Html.DisplayNameFor(model => model.Status)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.InvoiceNumber</td>
+                            <td>@item.CompanyName</td>
+                            <td>@item.Title</td>
+                            <td>@item.TotalAmount.ToString("C")</td>
+                            <td>@item.AmountPaid.ToString("C")</td>
+                            <td>@item.AmountDue.ToString("C")</td>
+                            <td>@item.DueDate.ToString("d")</td>
+                            <td>
+                                <span class="badge bg-@(item.Status == "Paid" ? "success" : item.Status == "Overdue" ? "danger" : "warning")">
+                                    @item.Status
+                                </span>
+                            </td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                @if (item.Status != "Paid" && item.Status != "Cancelled")
+                                {
+                                    <a asp-action="RecordPayment" asp-route-invoiceId="@item.Id" class="btn btn-sm btn-success">
+                                        <i class="fas fa-dollar-sign"></i>
+                                    </a>
+                                    <a asp-action="Send" asp-route-id="@item.Id" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </a>
+                                    <a asp-action="Cancel" asp-route-id="@item.Id" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-times"></i>
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#invoicesTable').DataTable();
+        });
+    </script>
+}

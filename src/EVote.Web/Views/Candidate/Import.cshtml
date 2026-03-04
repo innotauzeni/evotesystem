@@ -1,0 +1,133 @@
+@model ImportCandidateDto
+@{
+    ViewData["Title"] = "Import Candidates";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Page Header -->
+            <div class="mb-5 text-center">
+                <div class="bg-primary bg-gradient rounded-3 p-4 d-inline-block mb-3">
+                    <i class="bi bi-people-fill text-white" style="font-size: 3rem;"></i>
+                </div>
+                <h2 class="fw-bold">Bulk Import Candidates</h2>
+                <p class="text-muted">Import multiple candidates at once using CSV or Excel files</p>
+            </div>
+
+            <!-- Import Options -->
+            <div class="row g-4 mb-5">
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="bg-success bg-gradient rounded-3 p-2 me-3">
+                                    <i class="bi bi-file-earmark-spreadsheet text-white fs-5"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">File Import</h5>
+                                    <p class="text-muted small mb-0">Upload a CSV or Excel file with candidate data</p>
+                                </div>
+                            </div>
+                            <hr>
+                            <form asp-action="Import" method="post" enctype="multipart/form-data">
+                                <input type="hidden" name="electionId" value="@ViewBag.ElectionId" />
+                                <div class="mb-3">
+                                    <input type="file" class="form-control" name="file" accept=".csv,.xlsx,.xls" required>
+                                    <div class="form-text">Maximum file size: 10MB. Supported formats: CSV, Excel</div>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="bi bi-upload me-2"></i>Import from File
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template Download -->
+            <div class="card border-0 shadow-sm mb-5">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-file-earmark-text text-primary me-2"></i>Download Template</h5>
+                        <a asp-action="DownloadTemplate" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-download me-1"></i>Download CSV Template
+                        </a>
+                    </div>
+                    <p class="text-muted small mb-3">Download our template file to see the correct format for importing candidates.</p>
+                    
+                    <div class="alert alert-info mb-0">
+                        <div class="d-flex">
+                            <i class="bi bi-info-circle-fill fs-5 me-2"></i>
+                            <div>
+                                <strong>Required columns:</strong> Name, Description<br>
+                                <strong>Optional columns:</strong> Highest Qualification, Institution, Graduation Year, Current Position, Current Organization, Years of Experience, Professional Background, Political Affiliation, Previous Positions, Achievements, Vision Statement, Campaign Slogan, Website URL, Social Media Links
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Import Preview -->
+            @if (ViewBag.PreviewData != null)
+            {
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-eye-fill text-warning me-2"></i>Import Preview</h5>
+                        <span class="badge bg-primary">@ViewBag.RecordCount records found</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-4">Name</th>
+                                        <th>Email</th>
+                                        <th>Position</th>
+                                        <th>Party</th>
+                                        <th class="text-end pe-4">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var candidate in ViewBag.PreviewData)
+                                    {
+                                        <tr>
+                                            <td class="ps-4 fw-semibold">@candidate.FirstName @candidate.LastName</td>
+                                            <td>@candidate.Email</td>
+                                            <td>@candidate.Position</td>
+                                            <td>@candidate.Party</td>
+                                            <td class="text-end pe-4">
+                                                @if (candidate.IsValid)
+                                                {
+                                                    <span class="badge bg-success">Valid</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Invalid</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white py-3">
+                        <form asp-action="ConfirmImport" method="post">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="form-text">@ViewBag.ValidCount valid records will be imported</div>
+                                <div>
+                                    <a asp-action="Import" class="btn btn-outline-secondary me-2">Cancel</a>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-check-circle me-2"></i>Confirm Import (@ViewBag.ValidCount)
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

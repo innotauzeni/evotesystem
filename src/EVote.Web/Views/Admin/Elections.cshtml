@@ -1,0 +1,516 @@
+@{
+    ViewData["Title"] = "Manage Elections";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Elections</h1>
+        <button class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm" onclick="showCreateElectionModal()">
+            <i class="fas fa-plus fa-sm text-white-50 me-2"></i>Create Election
+        </button>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Active Elections</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="activeElections">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-vote-yea fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Completed</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="completedElections">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Upcoming</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="upcomingElections">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar-alt fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Total Votes</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalVotes">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-ballot fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h6 class="m-0 font-weight-bold text-primary">All Elections</h6>
+                </div>
+                <div class="col-md-4">
+                    <select id="statusFilter" class="form-select form-select-sm">
+                        <option value="">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Upcoming">Upcoming</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="electionsTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Company</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Candidates</th>
+                            <th>Votes</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create/Edit Election Modal -->
+<div class="modal fade" id="electionModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="electionModalTitle">Create Election</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="electionForm">
+                <div class="modal-body">
+                    <input type="hidden" id="electionId" name="id">
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <label class="form-label">Election Title</label>
+                            <input type="text" class="form-control" id="electionTitle" name="title" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Company</label>
+                            <select class="form-select" id="electionCompanyId" name="companyId" required>
+                                <option value="">Select Company</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="electionDescription" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Start Date & Time</label>
+                            <input type="datetime-local" class="form-control" id="electionStartDate" name="startDate" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">End Date & Time</label>
+                            <input type="datetime-local" class="form-control" id="electionEndDate" name="endDate" required>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Max Votes Per Voter</label>
+                            <input type="number" class="form-control" id="electionMaxVotes" name="maxVotesPerVoter" value="1" min="1">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="electionStatus" name="status">
+                                <option value="Upcoming">Upcoming</option>
+                                <option value="Active">Active</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="electionIsPublic" name="isPublic">
+                        <label class="form-check-label" for="electionIsPublic">Public Election (All verified voters can participate)</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Save Election
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Election Details Modal -->
+<div class="modal fade" id="electionDetailsModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Election Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="electionDetailsContent">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Election Results Modal -->
+<div class="modal fade" id="electionResultsModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Election Results</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="electionResultsContent">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            loadElectionStats();
+            loadCompaniesForSelect();
+            loadElections();
+            
+            $('#statusFilter').on('change', function() {
+                $('#electionsTable').DataTable().column(6).search($(this).val()).draw();
+            });
+        });
+
+        function loadElectionStats() {
+            $.get('/api/elections/stats', function(stats) {
+                $('#activeElections').text(stats.active);
+                $('#completedElections').text(stats.completed);
+                $('#upcomingElections').text(stats.upcoming);
+                $('#totalVotes').text(stats.totalVotes);
+            });
+        }
+
+        function loadCompaniesForSelect() {
+            $.get('/api/companies', function(companies) {
+                $.each(companies, function(i, company) {
+                    $('#electionCompanyId').append(
+                        `<option value="${company.id}">${company.name}</option>`
+                    );
+                });
+            });
+        }
+
+        function loadElections() {
+            $('#electionsTable').DataTable({
+                ajax: {
+                    url: '/api/elections',
+                    dataSrc: ''
+                },
+                columns: [
+                    { data: 'title' },
+                    { data: 'companyName' },
+                    { 
+                        data: 'startDate',
+                        render: function(data) {
+                            return new Date(data).toLocaleString();
+                        }
+                    },
+                    { 
+                        data: 'endDate',
+                        render: function(data) {
+                            return new Date(data).toLocaleString();
+                        }
+                    },
+                    { data: 'candidateCount' },
+                    { data: 'voteCount' },
+                    {
+                        data: 'status',
+                        render: function(data) {
+                            const badges = {
+                                'Active': 'bg-success',
+                                'Upcoming': 'bg-warning',
+                                'Completed': 'bg-secondary'
+                            };
+                            return `<span class="badge ${badges[data]}">${data}</span>`;
+                        }
+                    },
+                    {
+                        data: 'id',
+                        render: function(data, type, row) {
+                            let buttons = `
+                                <div class="btn-group" role="group">
+                                    <button class="btn btn-sm btn-info" onclick="viewElection('${data}')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-primary" onclick="editElection('${data}')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-success" onclick="showResults('${data}')">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </button>
+                            `;
+                            
+                            if (row.status === 'Active') {
+                                buttons += `
+                                    <button class="btn btn-sm btn-danger" onclick="endElection('${data}')">
+                                        <i class="fas fa-stop"></i>
+                                    </button>
+                                `;
+                            }
+                            
+                            buttons += '</div>';
+                            return buttons;
+                        }
+                    }
+                ]
+            });
+        }
+
+        function showCreateElectionModal() {
+            $('#electionModalTitle').text('Create Election');
+            $('#electionForm')[0].reset();
+            $('#electionId').val('');
+            $('#electionModal').modal('show');
+        }
+
+        function editElection(id) {
+            $.get(`/api/elections/${id}`, function(election) {
+                $('#electionModalTitle').text('Edit Election');
+                $('#electionId').val(election.id);
+                $('#electionTitle').val(election.title);
+                $('#electionCompanyId').val(election.companyId);
+                $('#electionDescription').val(election.description);
+                $('#electionStartDate').val(election.startDate.split('T')[0] + 'T' + election.startDate.split('T')[1].substring(0, 5));
+                $('#electionEndDate').val(election.endDate.split('T')[0] + 'T' + election.endDate.split('T')[1].substring(0, 5));
+                $('#electionMaxVotes').val(election.maxVotesPerVoter);
+                $('#electionStatus').val(election.status);
+                $('#electionIsPublic').prop('checked', election.isPublic);
+                $('#electionModal').modal('show');
+            });
+        }
+
+        $('#electionForm').on('submit', function(e) {
+            e.preventDefault();
+            var formData = {
+                id: $('#electionId').val() || null,
+                title: $('#electionTitle').val(),
+                companyId: $('#electionCompanyId').val(),
+                description: $('#electionDescription').val(),
+                startDate: $('#electionStartDate').val(),
+                endDate: $('#electionEndDate').val(),
+                maxVotesPerVoter: parseInt($('#electionMaxVotes').val()),
+                status: $('#electionStatus').val(),
+                isPublic: $('#electionIsPublic').prop('checked')
+            };
+            
+            var url = $('#electionId').val() ? `/api/elections/${$('#electionId').val()}` : '/api/elections';
+            var method = $('#electionId').val() ? 'PUT' : 'POST';
+            
+            $.ajax({
+                url: url,
+                type: method,
+                contentType: 'application/json',
+                data: JSON.stringify(formData),
+                success: function() {
+                    $('#electionModal').modal('hide');
+                    $('#electionsTable').DataTable().ajax.reload();
+                    loadElectionStats();
+                    toastr.success('Election saved successfully!');
+                },
+                error: function(xhr) {
+                    toastr.error('Failed to save election: ' + xhr.responseText);
+                }
+            });
+        });
+
+        function viewElection(id) {
+            $.get(`/api/elections/${id}`, function(election) {
+                let statusBadge = {
+                    'Active': '<span class="badge bg-success">Active</span>',
+                    'Upcoming': '<span class="badge bg-warning">Upcoming</span>',
+                    'Completed': '<span class="badge bg-secondary">Completed</span>'
+                };
+                
+                let html = `
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <h4>${election.title}</h4>
+                            <p class="text-muted">${election.description || 'No description'}</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            ${statusBadge[election.status]}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-primary text-white">
+                                    <i class="fas fa-calendar me-2"></i>Election Period
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Start:</strong> ${new Date(election.startDate).toLocaleString()}</p>
+                                    <p><strong>End:</strong> ${new Date(election.endDate).toLocaleString()}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-info text-white">
+                                    <i class="fas fa-info-circle me-2"></i>Details
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Company:</strong> ${election.companyName}</p>
+                                    <p><strong>Max Votes/Voter:</strong> ${election.maxVotesPerVoter}</p>
+                                    <p><strong>Type:</strong> ${election.isPublic ? 'Public' : 'Private'}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h3 class="text-primary">${election.candidateCount}</h3>
+                                    <p class="card-text">Candidates</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h3 class="text-success">${election.voteCount}</h3>
+                                    <p class="card-text">Total Votes</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h3 class="text-info">${election.voterCount || 0}</h3>
+                                    <p class="card-text">Registered Voters</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                $('#electionDetailsContent').html(html);
+                $('#electionDetailsModal').modal('show');
+            });
+        }
+
+        function endElection(id) {
+            if(confirm('Are you sure you want to end this election? This action cannot be undone.')) {
+                $.post(`/api/elections/${id}/end`, function() {
+                    $('#electionsTable').DataTable().ajax.reload();
+                    loadElectionStats();
+                    toastr.success('Election ended successfully!');
+                });
+            }
+        }
+
+        function showResults(id) {
+            $.get(`/api/elections/${id}/results`, function(results) {
+                let html = `
+                    <h5 class="mb-4">${results.electionTitle}</h5>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Party/Organization</th>
+                                    <th>Votes</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+                
+                let totalVotes = results.candidates.reduce((sum, c) => sum + c.voteCount, 0);
+                
+                results.candidates.forEach(candidate => {
+                    let percentage = totalVotes > 0 ? ((candidate.voteCount / totalVotes) * 100).toFixed(1) : 0;
+                    html += `
+                        <tr>
+                            <td>
+                                ${candidate.profileImage 
+                                    ? `<img src="${candidate.profileImage}" class="rounded-circle me-2" width="30" height="30">`
+                                    : ''
+                                }
+                                ${candidate.name}
+                            </td>
+                            <td>${candidate.party || 'Independent'}</td>
+                            <td>${candidate.voteCount}</td>
+                            <td>
+                                <div class="progress" style="height: 20px;">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: ${percentage}%">
+                                        ${percentage}%
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += `
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="2"><strong>Total</strong></td>
+                                    <td><strong>${totalVotes}</strong></td>
+                                    <td><strong>100%</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                `;
+                $('#electionResultsContent').html(html);
+                $('#electionResultsModal').modal('show');
+            });
+        }
+    </script>
+}

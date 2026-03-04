@@ -1,0 +1,250 @@
+@model RegisterDto
+@{
+    ViewData["Title"] = "Register";
+    Layout = "_AuthLayout";
+}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-logo">
+                <i class="bi bi-person-plus-fill"></i>
+            </div>
+            <h2>Create Account</h2>
+            <p>Join EVote and start participating in elections</p>
+        </div>
+
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="form-floating">
+                        <input asp-for="FirstName" class="form-control" placeholder="First Name" required />
+                        <label asp-for="FirstName">
+                            <i class="bi bi-person me-2"></i>First Name
+                        </label>
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="form-floating">
+                        <input asp-for="LastName" class="form-control" placeholder="Last Name" required />
+                        <label asp-for="LastName">
+                            <i class="bi bi-person me-2"></i>Last Name
+                        </label>
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Email" class="form-control" type="email" placeholder="Email Address" required />
+                <label asp-for="Email">
+                    <i class="bi bi-envelope me-2"></i>Email Address
+                </label>
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="form-floating">
+                        <input asp-for="Password" class="form-control" type="password" placeholder="Password" required />
+                        <label asp-for="Password">
+                            <i class="bi bi-lock me-2"></i>Password
+                        </label>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="form-floating">
+                        <input asp-for="ConfirmPassword" class="form-control" type="password" placeholder="Confirm Password" required />
+                        <label asp-for="ConfirmPassword">
+                            <i class="bi bi-lock-fill me-2"></i>Confirm Password
+                        </label>
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="PhoneNumber" class="form-control" placeholder="Phone Number" />
+                <label asp-for="PhoneNumber">
+                    <i class="bi bi-telephone me-2"></i>Phone Number (Optional)
+                </label>
+            </div>
+
+            <div class="form-floating mb-4">
+                <input asp-for="Country" class="form-control" placeholder="Country" />
+                <label asp-for="Country">
+                    <i class="bi bi-globe me-2"></i>Country (Optional)
+                </label>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input asp-for="AcceptTerms" class="form-check-input" />
+                <label asp-for="AcceptTerms" class="form-check-label">
+                    I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a>
+                </label>
+                <span asp-validation-for="AcceptTerms" class="text-danger d-block"></span>
+            </div>
+
+            <div class="mb-4 form-check">
+                <input asp-for="AcceptPrivacyPolicy" class="form-check-input" />
+                <label asp-for="AcceptPrivacyPolicy" class="form-check-label">
+                    I consent to the processing of my personal data
+                </label>
+                <span asp-validation-for="AcceptPrivacyPolicy" class="text-danger d-block"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg mb-3">
+                <i class="bi bi-person-plus me-2"></i>Create Account
+            </button>
+
+            <p class="text-center mt-4 mb-0">
+                Already have an account?
+                <a asp-action="Login" class="text-decoration-none fw-bold">
+                    Sign In
+                </a>
+            </p>
+        </form>
+    </div>
+</div>
+
+@section Styles {
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+    }
+
+    .auth-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .auth-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        width: 100%;
+        max-width: 500px;
+        backdrop-filter: blur(10px);
+    }
+
+    .auth-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .auth-logo {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 30px;
+        color: white;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .auth-header h2 {
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 5px;
+        font-size: 1.8rem;
+    }
+
+    .auth-header p {
+        color: #6c757d;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .form-floating {
+        position: relative;
+    }
+
+    .form-floating > .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 1rem 0.75rem;
+        height: auto;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-floating > .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+
+    .form-floating > label {
+        color: #6c757d;
+        font-size: 0.9rem;
+        padding: 1rem 0.75rem;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    }
+
+    .form-check-input:checked {
+        background-color: #667eea;
+        border-color: #667eea;
+    }
+
+    .text-danger {
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+    }
+
+    a {
+        color: #667eea;
+        transition: color 0.3s ease;
+    }
+
+    a:hover {
+        color: #5a6fd8;
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 768px) {
+        .auth-card {
+            padding: 30px 20px;
+            margin: 10px;
+            max-width: 100%;
+        }
+        
+        .auth-header h2 {
+            font-size: 1.5rem;
+        }
+        
+        .row .col-md-6 {
+            margin-bottom: 1rem;
+        }
+    }
+</style>
+}

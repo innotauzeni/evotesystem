@@ -1,0 +1,221 @@
+@{
+    ViewData["Title"] = "Company Dashboard";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold text-primary">Company Dashboard</h2>
+            <p class="text-muted">Manage your organization's elections and candidates</p>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0 bg-primary bg-gradient rounded-3 p-3">
+                            <i class="bi bi-people-fill text-white fs-4"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <p class="text-muted mb-0 small">Total Voters</p>
+                            <h4 class="fw-bold mb-0">@ViewBag.TotalVoters</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0 bg-success bg-gradient rounded-3 p-3">
+                            <i class="bi bi-person-badge-fill text-white fs-4"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <p class="text-muted mb-0 small">Verified Voters</p>
+                            <h4 class="fw-bold mb-0">@ViewBag.VerifiedVoters</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0 bg-warning bg-gradient rounded-3 p-3">
+                            <i class="bi bi-clipboard-check-fill text-white fs-4"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <p class="text-muted mb-0 small">Active Elections</p>
+                            <h4 class="fw-bold mb-0">@ViewBag.ActiveElections</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0 bg-info bg-gradient rounded-3 p-3">
+                            <i class="bi bi-person-vcard-fill text-white fs-4"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <p class="text-muted mb-0 small">Candidates</p>
+                            <h4 class="fw-bold mb-0">@ViewBag.TotalCandidates</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <a asp-action="CreateElection" asp-controller="Election" class="btn btn-outline-primary w-100 py-3">
+                                <i class="bi bi-plus-circle d-block fs-3 mb-1"></i>
+                                New Election
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a asp-action="ImportCandidates" asp-controller="Candidate" class="btn btn-outline-success w-100 py-3">
+                                <i class="bi bi-upload d-block fs-3 mb-1"></i>
+                                Import Candidates
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a asp-action="ManageVoters" asp-controller="Voter" class="btn btn-outline-info w-100 py-3">
+                                <i class="bi bi-people d-block fs-3 mb-1"></i>
+                                Manage Voters
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a asp-action="PendingVerifications" asp-controller="Voter" class="btn btn-outline-warning w-100 py-3">
+                                <i class="bi bi-shield-check d-block fs-3 mb-1"></i>
+                                Pending Verifications
+                                @if (ViewBag.PendingVerifications > 0)
+                                {
+                                    <span class="badge bg-danger position-absolute top-0 end-0 mt-1 me-1">@ViewBag.PendingVerifications</span>
+                                }
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-gear-fill text-secondary me-2"></i>Integration Settings</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">HR System API Endpoint</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-link-45deg"></i></span>
+                            <input type="text" class="form-control" value="https://api.yourcompany.com/hr/v1" readonly>
+                            <button class="btn btn-outline-secondary" type="button">Configure</button>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Voter Verification Method</label>
+                        <select class="form-select">
+                            <option value="api">External HR API</option>
+                            <option value="manual">Manual Verification</option>
+                            <option value="hybrid">Hybrid (API + Manual)</option>
+                        </select>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="autoVerify" checked>
+                        <label class="form-check-label" for="autoVerify">Auto-verify employees from HR system</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Elections -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-clipboard-data-fill text-primary me-2"></i>Recent Elections</h5>
+                    <a asp-action="Index" asp-controller="Election" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    @if (ViewBag.RecentElections != null && ViewBag.RecentElections.Count > 0)
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-4">Election Name</th>
+                                        <th>Status</th>
+                                        <th>Start Date</th>
+                                        <th>End Date</th>
+                                        <th>Candidates</th>
+                                        <th class="text-end pe-4">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var election in ViewBag.RecentElections)
+                                    {
+                                        <tr>
+                                            <td class="ps-4 fw-semibold">@election.Title</td>
+                                            <td>
+                                                @if (election.Status == "Active")
+                                                {
+                                                    <span class="badge bg-success">Active</span>
+                                                }
+                                                else if (election.Status == "Pending")
+                                                {
+                                                    <span class="badge bg-warning">Pending</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">Ended</span>
+                                                }
+                                            </td>
+                                            <td>@election.StartDate.ToString("MMM dd, yyyy")</td>
+                                            <td>@election.EndDate.ToString("MMM dd, yyyy")</td>
+                                            <td>@election.CandidateCount</td>
+                                            <td class="text-end pe-4">
+                                                <a asp-action="Details" asp-controller="Election" asp-route-id="@election.Id" class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                <a asp-action="Edit" asp-controller="Election" asp-route-id="@election.Id" class="btn btn-sm btn-outline-secondary">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="bi bi-clipboard-x text-muted" style="font-size: 3rem;"></i>
+                            <p class="text-muted mt-3 mb-0">No elections yet</p>
+                            <a asp-action="CreateElection" asp-controller="Election" class="btn btn-primary mt-3">Create Your First Election</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,349 @@
+@{
+    ViewData["Title"] = "Import Candidates";
+    Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">
+                <i class="fas fa-users-cog text-success me-2"></i>
+                Import Candidates
+            </h2>
+            <p class="text-muted mb-0">Upload candidate information for your company elections</p>
+        </div>
+        <a asp-action="Dashboard" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <!-- Import Instructions Card -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Import Instructions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <h6>CSV File Format</h6>
+                    <p class="small text-muted">Your CSV file must include the following columns:</p>
+                    <div class="bg-light p-3 rounded mb-3">
+                        <code class="small">
+                            FirstName,LastName,Email,Phone,IdNumber,Position,Qualification,Background,History,ImageUrl
+                        </code>
+                    </div>
+                    
+                    <h6>Requirements:</h6>
+                    <ul class="small text-muted mb-3">
+                        <li>First row must contain column headers</li>
+                        <li>Email must be unique for each candidate</li>
+                        <li>Supported formats: .csv, .xlsx</li>
+                        <li>Maximum file size: 10MB</li>
+                    </ul>
+
+                    <div class="d-grid">
+                        <a href="/templates/candidate_import_template.csv" class="btn btn-outline-success btn-sm">
+                            <i class="fas fa-download me-1"></i> Download Template
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Area -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-cloud-upload-alt fa-4x text-success mb-3"></i>
+                        <h5>Drop your file here or click to browse</h5>
+                        <p class="text-muted">Support for CSV and Excel files</p>
+                    </div>
+                    
+                    <form id="importForm" asp-action="ImportCandidates" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <input type="file" class="form-control" id="fileInput" 
+                                   name="file" accept=".csv,.xlsx,.xls" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Election to Assign Candidates</label>
+                            <select class="form-select" name="electionId" required>
+                                <option value="">Select an election...</option>
+                                @foreach (var election in ViewBag.Elections)
+                                {
+                                    <option value="@election.Id">@election.Name (@election.StartDate.ToString("dd MMM yyyy"))</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="sendNotifications" name="sendNotifications" checked>
+                                <label class="form-check-label" for="sendNotifications">
+                                    Send email notifications to imported candidates
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-upload me-2"></i> Import Candidates
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Progress Area -->
+                    <div id="importProgress" class="d-none mt-4">
+                        <div class="progress mb-2" style="height: 25px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" 
+                                 id="progressBar" style="width: 0%">
+                                <span id="progressText">0%</span>
+                            </div>
+                        </div>
+                        <p class="text-center text-muted small" id="progressStatus">Processing...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Table -->
+            <div class="card border-0 shadow-sm mt-4 d-none" id="previewCard">
+                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-eye me-2"></i>Import Preview
+                    </h5>
+                    <span class="badge bg-light text-success" id="recordCount">0 records</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                        <table class="table table-hover mb-0" id="previewTable">
+                            <thead class="table-light sticky-top">
+                                <tr>
+                                    <th>First Name</th>
+                                    <th>Last Name</th>
+                                    <th>Email</th>
+                                    <th>Position</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="previewBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <span class="text-muted small">Review before importing</span>
+                    <div>
+                        <button type="button" class="btn btn-outline-secondary btn-sm me-2" onclick="cancelImport()">
+                            Cancel
+                        </button>
+                        <button type="button" class="btn btn-success btn-sm" onclick="confirmImport()">
+                            <i class="fas fa-check me-1"></i> Confirm Import
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recently Imported -->
+    <div class="card border-0 shadow-sm mt-4">
+        <div class="card-header bg-light">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-history text-success me-2"></i>Recent Imports
+                </h5>
+                <a asp-action="Candidates" class="btn btn-outline-success btn-sm">
+                    View All Candidates <i class="fas fa-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Import Date</th>
+                        <th>Election</th>
+                        <th>Total Candidates</th>
+                        <th>Imported By</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var import in ViewBag.RecentImports)
+                    {
+                        <tr>
+                            <td>@import.ImportedAt.ToString("dd MMM yyyy HH:mm")</td>
+                            <td>@import.ElectionName</td>
+                            <td><span class="badge bg-success">@import.TotalCandidates</span></td>
+                            <td>@import.ImportedBy</td>
+                            <td>
+                                <span class="badge @(import.Status == "Completed" ? "bg-success" : "bg-warning")">
+                                    @import.Status
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-success" onclick="viewImportDetails('@import.Id')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                    @if (!ViewBag.RecentImports.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                <i class="fas fa-inbox fa-2x mb-2"></i>
+                                <p class="mb-0">No recent imports</p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .dragover {
+        border-color: #198754 !important;
+        background-color: rgba(25, 135, 84, 0.1) !important;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        const dropZone = document.querySelector('.card-body');
+        const fileInput = document.getElementById('fileInput');
+        const previewCard = document.getElementById('previewCard');
+        const previewBody = document.getElementById('previewBody');
+        const recordCount = document.getElementById('recordCount');
+
+        // Drag and drop
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                handleFileSelect(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('preview', 'true');
+
+            // Show preview
+            document.getElementById('importProgress').classList.remove('d-none');
+            
+            fetch('/company/import-candidates/preview', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    previewBody.innerHTML = '';
+                    data.preview.forEach((row, index) => {
+                        const statusClass = row.isValid ? 'bg-success' : 'bg-danger';
+                        const statusText = row.isValid ? 'Valid' : 'Invalid';
+                        
+                        previewBody.innerHTML += `
+                            <tr>
+                                <td>${row.firstName}</td>
+                                <td>${row.lastName}</td>
+                                <td>${row.email}</td>
+                                <td>${row.position || '-'}</td>
+                                <td><span class="badge ${statusClass}">${statusText}</span></td>
+                            </tr>
+                        `;
+                    });
+                    recordCount.textContent = `${data.preview.length} records`;
+                    previewCard.classList.remove('d-none');
+                }
+                document.getElementById('importProgress').classList.add('d-none');
+            });
+        }
+
+        function confirmImport() {
+            const formData = new FormData(document.getElementById('importForm'));
+            formData.append('confirm', 'true');
+
+            document.getElementById('importProgress').classList.remove('d-none');
+            updateProgress(0);
+
+            const xhr = new XMLHttpRequest();
+            xhr.upload.addEventListener('progress', (e) => {
+                if (e.lengthComputable) {
+                    const percent = Math.round((e.loaded / e.total) * 100);
+                    updateProgress(percent);
+                }
+            });
+
+            xhr.addEventListener('load', () => {
+                const response = JSON.parse(xhr.responseText);
+                if (response.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Import Complete!',
+                        text: `${response.importedCount} candidates imported successfully`,
+                        confirmButtonColor: '#198754'
+                    }).then(() => {
+                        window.location.reload();
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Import Failed',
+                        text: response.message || 'An error occurred during import',
+                        confirmButtonColor: '#198754'
+                    });
+                }
+            });
+
+            xhr.open('POST', '/company/import-candidates');
+            xhr.send(formData);
+        }
+
+        function updateProgress(percent) {
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressText').textContent = percent + '%';
+            document.getElementById('progressStatus').textContent = 
+                percent < 100 ? 'Uploading and processing...' : 'Finalizing...';
+        }
+
+        function cancelImport() {
+            previewCard.classList.add('d-none');
+            fileInput.value = '';
+        }
+
+        function viewImportDetails(importId) {
+            // Open import details modal or page
+            window.location.href = `/company/imports/${importId}`;
+        }
+    </script>
+}

@@ -1,0 +1,349 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_Layout";
+    var userName = User.Identity?.Name ?? "User";
+    var userRole = User.FindFirst("Role")?.Value ?? "Voter";
+}
+
+<div class="container-fluid py-4">
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="mb-1">
+                                <i class="fas fa-hand-wave me-2"></i>Welcome back, @userName!
+                            </h2>
+                            <p class="mb-0 opacity-75">
+                                @if (userRole == "CompanyAdmin")
+                                {
+                                    <span>Manage your company's elections and voters from this dashboard</span>
+                                }
+                                else if (userRole == "ElectionManager")
+                                {
+                                    <span>Manage all elections and candidates across companies</span>
+                                }
+                                else if (userRole == "Voter")
+                                {
+                                    <span>Cast your vote in active elections</span>
+                                }
+                                else
+                                {
+                                    <span>Your role: @userRole</span>
+                                }
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                            @if (userRole != "Voter")
+                            {
+                                <a asp-controller="Election" asp-action="Create" class="btn btn-light btn-lg">
+                                    <i class="fas fa-plus-circle me-1"></i> Create Election
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm h-100 border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1">Active Elections</p>
+                            <h3 class="mb-0">@ViewBag.ActiveElections</h3>
+                        </div>
+                        <div class="icon-box bg-primary-subtle text-primary rounded-3">
+                            <i class="fas fa-vote-yea fa-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm h-100 border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1">Total Candidates</p>
+                            <h3 class="mb-0">@ViewBag.TotalCandidates</h3>
+                        </div>
+                        <div class="icon-box bg-success-subtle text-success rounded-3">
+                            <i class="fas fa-user-tie fa-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm h-100 border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1">Registered Voters</p>
+                            <h3 class="mb-0">@ViewBag.TotalVoters</h3>
+                        </div>
+                        <div class="icon-box bg-warning-subtle text-warning rounded-3">
+                            <i class="fas fa-users fa-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="card shadow-sm h-100 border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1">Votes Cast</p>
+                            <h3 class="mb-0">@ViewBag.TotalVotes</h3>
+                        </div>
+                        <div class="icon-box bg-info-subtle text-info rounded-3">
+                            <i class="fas fa-check-double fa-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Active Elections -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-vote-yea me-2 text-primary"></i>Active Elections
+                        </h5>
+                        <a asp-controller="Election" asp-action="Index" class="btn btn-outline-primary btn-sm">
+                            View All <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    @if (ViewBag.RecentElections != null && ViewBag.RecentElections.Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var election in ViewBag.RecentElections)
+                            {
+                                <div class="list-group-item">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-6">
+                                            <h6 class="mb-1">@election.Name</h6>
+                                            <p class="text-muted mb-0 small">
+                                                <i class="fas fa-calendar-alt me-1"></i>
+                                                @election.StartDate.ToString("dd MMM yyyy") - @election.EndDate.ToString("dd MMM yyyy")
+                                            </p>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <span class="badge bg-success">Active</span>
+                                            <small class="d-block text-muted mt-1">
+                                                <i class="fas fa-user me-1"></i>@election.Candidates.Count candidates
+                                            </small>
+                                        </div>
+                                        <div class="col-md-3 text-md-end mt-2 mt-md-0">
+                                            <a asp-controller="Election" asp-action="Details" asp-route-id="@election.Id" 
+                                               class="btn btn-primary btn-sm">
+                                                <i class="fas fa-eye me-1"></i> View
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="fas fa-vote-yea fa-4x text-muted mb-3"></i>
+                            <p class="text-muted mb-3">No active elections at the moment</p>
+                            @if (userRole != "Voter")
+                            {
+                                <a asp-controller="Election" asp-action="Create" class="btn btn-primary">
+                                    <i class="fas fa-plus-circle me-1"></i> Create Election
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bolt me-2 text-warning"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-3">
+                        @if (userRole == "CompanyAdmin" || userRole == "ElectionManager")
+                        {
+                            <a asp-controller="Candidate" asp-action="Import" class="btn btn-outline-primary text-start p-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-box bg-primary-subtle rounded-2 me-3">
+                                        <i class="fas fa-file-import text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">Import Candidates</div>
+                                        <small class="text-muted">Bulk import from CSV/Excel</small>
+                                    </div>
+                                </div>
+                            </a>
+                            <a asp-controller="Voter" asp-action="Register" class="btn btn-outline-success text-start p-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-box bg-success-subtle rounded-2 me-3">
+                                        <i class="fas fa-user-plus text-success"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">Register Voter</div>
+                                        <small class="text-muted">Add new voter manually</small>
+                                    </div>
+                                </div>
+                            </a>
+                            <a asp-controller="Election" asp-action="Create" class="btn btn-outline-info text-start p-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-box bg-info-subtle rounded-2 me-3">
+                                        <i class="fas fa-calendar-plus text-info"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">Schedule Election</div>
+                                        <small class="text-muted">Create new election event</small>
+                                    </div>
+                                </div>
+                            </a>
+                        }
+                        @if (userRole == "Voter")
+                        {
+                            <a asp-controller="Vote" asp-action="Index" class="btn btn-outline-primary text-start p-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-box bg-primary-subtle rounded-2 me-3">
+                                        <i class="fas fa-vote-yea text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">Cast Your Vote</div>
+                                        <small class="text-muted">View active elections</small>
+                                    </div>
+                                </div>
+                            </a>
+                            <a asp-controller="Voter" asp-action="Profile" class="btn btn-outline-success text-start p-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-box bg-success-subtle rounded-2 me-3">
+                                        <i class="fas fa-id-card text-success"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">My Profile</div>
+                                        <small class="text-muted">Update your information</small>
+                                    </div>
+                                </div>
+                            </a>
+                        }
+                        <a asp-controller="Report" asp-action="Index" class="btn btn-outline-secondary text-start p-3">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box bg-secondary-subtle rounded-2 me-3">
+                                    <i class="fas fa-chart-bar text-secondary"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">View Reports</div>
+                                    <small class="text-muted">Election analytics</small>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history me-2 text-info"></i>Recent Activity
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="timeline">
+                        @if (ViewBag.RecentActivity != null && ViewBag.RecentActivity.Any())
+                        {
+                            foreach (var activity in ViewBag.RecentActivity)
+                            {
+                                <div class="timeline-item">
+                                    <div class="timeline-icon @activity.IconBg">
+                                        <i class="fas @activity.Icon"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <p class="mb-0">@activity.Description</p>
+                                        <small class="text-muted">@activity.Time</small>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <p class="text-muted mb-0">No recent activity</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .icon-box {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+    
+    .timeline-item {
+        position: relative;
+        padding-bottom: 20px;
+        padding-left: 20px;
+        border-left: 2px solid #e9ecef;
+    }
+    
+    .timeline-item:last-child {
+        border-left: none;
+    }
+    
+    .timeline-icon {
+        position: absolute;
+        left: -12px;
+        top: 0;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+    }
+    
+    .bg-primary-subtle { background-color: rgba(13, 110, 253, 0.15); }
+    .bg-success-subtle { background-color: rgba(25, 135, 84, 0.15); }
+    .bg-warning-subtle { background-color: rgba(255, 193, 7, 0.15); }
+    .bg-info-subtle { background-color: rgba(13, 202, 240, 0.15); }
+    .bg-secondary-subtle { background-color: rgba(108, 117, 125, 0.15); }
+</style>

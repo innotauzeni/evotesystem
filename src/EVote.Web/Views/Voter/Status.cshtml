@@ -1,0 +1,168 @@
+@model EVote.Web.Models.VoterVerificationStatusViewModel
+@{
+    ViewData["Title"] = "Verification Status";
+    Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Verification Status Card -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        @if (Model.Status == "Pending")
+                        {
+                            <div class="verification-icon bg-warning text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="bi bi-clock-history" style="font-size: 2.5rem;"></i>
+                            </div>
+                            <h4 class="text-warning">Verification Pending</h4>
+                        }
+                        else if (Model.Status == "Approved")
+                        {
+                            <div class="verification-icon bg-success text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="bi bi-check-circle-fill" style="font-size: 2.5rem;"></i>
+                            </div>
+                            <h4 class="text-success">Verification Approved</h4>
+                        }
+                        else if (Model.Status == "Rejected")
+                        {
+                            <div class="verification-icon bg-danger text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="bi bi-x-circle-fill" style="font-size: 2.5rem;"></i>
+                            </div>
+                            <h4 class="text-danger">Verification Rejected</h4>
+                        }
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p class="text-muted mb-1">Full Name</p>
+                            <p class="fw-bold">@Model.FullName</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted mb-1">Email</p>
+                            <p class="fw-bold">@Model.Email</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted mb-1">Organization</p>
+                            <p class="fw-bold">@Model.CompanyName</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted mb-1">Submitted On</p>
+                            <p class="fw-bold">@(Model.SubmittedDate?.ToString("dd MMMM yyyy") ?? "Not specified")</p>
+                        </div>
+                    </div>
+
+                    @if (Model.Status == "Pending")
+                    {
+                        <div class="alert alert-warning d-flex align-items-start">
+                            <i class="bi bi-info-circle-fill me-3 mt-1"></i>
+                            <div>
+                                Your registration is currently under review. You will receive an email notification once the verification process is complete. 
+                                This typically takes 1-2 business days.
+                            </div>
+                        </div>
+                    }
+                    else if (Model.Status == "Rejected")
+                    {
+                        <div class="alert alert-danger d-flex align-items-start">
+                            <i class="bi bi-exclamation-circle-fill me-3 mt-1"></i>
+                            <div>
+                                <strong>Reason for rejection:</strong> @Model.RejectionReason
+                                <hr class="my-2">
+                                <p class="mb-0">Please contact your organization's administrator or resubmit your application with corrected information.</p>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a asp-action="Register" class="btn btn-primary">
+                                <i class="bi bi-arrow-repeat me-2"></i> Resubmit Application
+                            </a>
+                        </div>
+                    }
+                    else if (Model.Status == "Approved")
+                    {
+                        <div class="alert alert-success d-flex align-items-start">
+                            <i class="bi bi-check-circle-fill me-3 mt-1"></i>
+                            <div>
+                                Congratulations! Your identity has been verified. You now have full access to participate in elections.
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Current Elections (only if approved) -->
+            @if (Model.Status == "Approved" && Model.ActiveElections?.Any() == true)
+            {
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0">
+                            <i class="bi bi-box-seam me-2"></i>Active Elections
+                        </h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            @foreach (var election in Model.ActiveElections)
+                            {
+                                <div class="list-group-item d-flex justify-content-between align-items-center p-3">
+                                    <div>
+                                        <h6 class="mb-1">@election.Title</h6>
+                                        <p class="text-muted mb-0 small">@election.Description</p>
+                                        <small class="text-muted">
+                                            <i class="bi bi-calendar-event me-1"></i>
+                                            @election.EndDate.ToString("dd MMM yyyy")
+                                        </small>
+                                    </div>
+                                    <a asp-controller="Election" asp-action="Details" asp-route-id="@election.Id" 
+                                       class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-arrow-right me-1"></i> View
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+            else if (Model.Status == "Approved")
+            {
+                <div class="card shadow-sm border-0">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-calendar-x text-muted" style="font-size: 3rem;"></i>
+                        <h5 class="mt-3 text-muted">No Active Elections</h5>
+                        <p class="text-muted">There are no elections available at the moment. Check back later.</p>
+                    </div>
+                </div>
+            }
+
+            <!-- Help Card -->
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-body">
+                    <h6 class="text-muted mb-3">Need Assistance?</h6>
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-3 mb-md-0">
+                            <i class="bi bi-building text-primary" style="font-size: 1.5rem;"></i>
+                            <p class="mb-0 mt-2 small">
+                                <strong>Organization Admin</strong><br>
+                                Contact your HR or IT department
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-center mb-3 mb-md-0">
+                            <i class="bi bi-envelope text-primary" style="font-size: 1.5rem;"></i>
+                            <p class="mb-0 mt-2 small">
+                                <strong>Support Email</strong><br>
+                                support@evote.com
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="bi bi-telephone text-primary" style="font-size: 1.5rem;"></i>
+                            <p class="mb-0 mt-2 small">
+                                <strong>Phone</strong><br>
+                                +27 123 456 789
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

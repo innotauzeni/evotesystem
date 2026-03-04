@@ -1,0 +1,375 @@
+@model EVote.Application.DTOs.UserDtos.VoterRegistrationDto
+@{
+    ViewData["Title"] = "Voter Registration";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Progress Steps -->
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <div class="progress-steps">
+                        <div class="step active" data-step="1">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Personal Info</div>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="2">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">Company Details</div>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" data-step="3">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Verification</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user-plus me-2"></i>Voter Registration
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="voterRegistrationForm" asp-action="Register">
+                        <!-- Step 1: Personal Information -->
+                        <div class="form-step active" id="step1">
+                            <h6 class="text-primary mb-3">Personal Information</h6>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="FirstName" class="form-label">First Name *</label>
+                                    <input asp-for="FirstName" class="form-control" required>
+                                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="LastName" class="form-label">Last Name *</label>
+                                    <input asp-for="LastName" class="form-control" required>
+                                    <span asp-validation-for="LastName" class="text-danger"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label">Email Address *</label>
+                                <input asp-for="Email" type="email" class="form-control" required>
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                                <small class="text-muted">This email will be used for voting notifications</small>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+                                    <input asp-for="PhoneNumber" type="tel" class="form-control">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
+                                    <input asp-for="DateOfBirth" type="date" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label asp-for="Address" class="form-label">Address</label>
+                                <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+                            </div>
+                            
+                            <div class="d-flex justify-content-end">
+                                <button type="button" class="btn btn-primary" onclick="nextStep(1)">
+                                    Next <i class="fas fa-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Company Details -->
+                        <div class="form-step" id="step2">
+                            <h6 class="text-primary mb-3">Company Information</h6>
+                            
+                            <div class="mb-3">
+                                <label asp-for="CompanyId" class="form-label">Select Company *</label>
+                                <select asp-for="CompanyId" class="form-select select2" required>
+                                    <option value="">-- Select Company --</option>
+                                    @if (ViewBag.Companies != null)
+                                    {
+                                        foreach (var company in ViewBag.Companies)
+                                        {
+                                            <option value="@company.Id">@company.Name (@company.Industry)</option>
+                                        }
+                                    }
+                                </select>
+                                <span asp-validation-for="CompanyId" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="EmployeeId" class="form-label">Employee ID *</label>
+                                    <input asp-for="EmployeeId" class="form-control" required>
+                                    <span asp-validation-for="EmployeeId" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="Department" class="form-label">Department</label>
+                                    <input asp-for="Department" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="JobTitle" class="form-label">Job Title</label>
+                                    <input asp-for="JobTitle" class="form-control">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="StartDate" class="form-label">Employment Start Date</label>
+                                    <input asp-for="StartDate" type="date" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Your registration will be verified against your company's employee database.
+                            </div>
+                            
+                            <div class="d-flex justify-content-between">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep(2)">
+                                    <i class="fas fa-arrow-left me-1"></i> Previous
+                                </button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                                    Next <i class="fas fa-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Verification -->
+                        <div class="form-step" id="step3">
+                            <h6 class="text-primary mb-3">Verification</h6>
+                            
+                            <div class="mb-3">
+                                <label asp-for="VerificationMethod" class="form-label">Verification Method *</label>
+                                <select asp-for="VerificationMethod" class="form-select" required>
+                                    <option value="EmployeeId">Employee ID Verification</option>
+                                    <option value="EmailDomain">Email Domain Verification</option>
+                                    <option value="ApiIntegration">API Integration Verification</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label asp-for="VerificationToken" class="form-label">Verification Token (if applicable)</label>
+                                <input asp-for="VerificationToken" class="form-control" 
+                                       placeholder="Enter token provided by your company">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label asp-for="ExternalVerificationId" class="form-label">External Verification ID</label>
+                                <input asp-for="ExternalVerificationId" class="form-control"
+                                       placeholder="ID from external verification system">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input asp-for="TermsAccepted" type="checkbox" class="form-check-input" required>
+                                    <label asp-for="TermsAccepted" class="form-check-label">
+                                        I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms and Conditions</a> *
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input asp-for="DataConsent" type="checkbox" class="form-check-input" required>
+                                    <label asp-for="DataConsent" class="form-check-label">
+                                        I consent to the processing of my personal data for voting purposes *
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                Your registration will be reviewed by your company's administrator before you can vote.
+                            </div>
+                            
+                            <div class="d-flex justify-content-between">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep(3)">
+                                    <i class="fas fa-arrow-left me-1"></i> Previous
+                                </button>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-check me-1"></i> Submit Registration
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Login Link -->
+            <div class="text-center mt-3">
+                <p class="text-muted">
+                    Already registered? <a asp-action="Login" asp-controller="Auth">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Terms and Conditions</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" style="max-height: 400px; overflow-y: auto;">
+                <h6>1. Introduction</h6>
+                <p>By registering as a voter in the EVote system, you agree to these terms and conditions.</p>
+                
+                <h6>2. Eligibility</h6>
+                <p>You must be an employee of a registered company to participate in elections.</p>
+                
+                <h6>3. Verification</h6>
+                <p>Your registration is subject to verification by your company's administrator.</p>
+                
+                <h6>4. Privacy</h6>
+                <p>Your personal information will be used solely for voting purposes and will not be shared with third parties.</p>
+                
+                <h6>5. Voting Rights</h6>
+                <p>Each verified voter is entitled to one vote per election.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">I Understand</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .progress-steps {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 0;
+    }
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .step-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e9ecef;
+        color: #6c757d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-bottom: 8px;
+        transition: all 0.3s ease;
+    }
+    .step.active .step-circle,
+    .step.completed .step-circle {
+        background: #198754;
+        color: white;
+    }
+    .step-label {
+        font-size: 0.875rem;
+        color: #6c757d;
+    }
+    .step.active .step-label,
+    .step.completed .step-label {
+        color: #198754;
+        font-weight: 500;
+    }
+    .step-line {
+        width: 80px;
+        height: 2px;
+        background: #e9ecef;
+        margin: 0 15px 25px;
+    }
+    .form-step {
+        display: none;
+    }
+    .form-step.active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+    }
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        function nextStep(currentStep) {
+            // Validate current step
+            var stepDiv = document.getElementById('step' + currentStep);
+            var inputs = stepDiv.querySelectorAll('input[required], select[required]');
+            var isValid = true;
+            
+            inputs.forEach(function(input) {
+                if (!input.value) {
+                    isValid = false;
+                    input.classList.add('is-invalid');
+                } else {
+                    input.classList.remove('is-invalid');
+                }
+            });
+            
+            if (!isValid) {
+                toastr.error('Please fill in all required fields');
+                return;
+            }
+            
+            // Move to next step
+            document.getElementById('step' + currentStep).classList.remove('active');
+            document.getElementById('step' + (currentStep + 1)).classList.add('active');
+            
+            document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('completed');
+            document.querySelector(`.step[data-step="${currentStep + 1}"]`).classList.add('active');
+        }
+        
+        function prevStep(currentStep) {
+            document.getElementById('step' + currentStep).classList.remove('active');
+            document.getElementById('step' + (currentStep - 1)).classList.add('active');
+            
+            document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+            document.querySelector(`.step[data-step="${currentStep - 1}"]`).classList.remove('completed');
+            document.querySelector(`.step[data-step="${currentStep - 1}"]`).classList.add('active');
+        }
+        
+        $(document).ready(function() {
+            // Initialize select2
+            $('.select2').select2({
+                theme: 'bootstrap-5'
+            });
+            
+            // Form submission
+            $('#voterRegistrationForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function(response) {
+                        if (response.success) {
+                            toastr.success(response.message);
+                            setTimeout(function() {
+                                window.location.href = '/Voter/RegistrationComplete';
+                            }, 2000);
+                        } else {
+                            toastr.error(response.message);
+                        }
+                    },
+                    error: function(xhr) {
+                        toastr.error(xhr.responseJSON?.message || 'Registration failed');
+                    }
+                });
+            });
+        });
+    </script>
+}

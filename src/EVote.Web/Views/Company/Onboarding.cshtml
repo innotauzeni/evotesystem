@@ -1,0 +1,510 @@
+@model EVote.Application.DTOs.CompanyDtos.CreateCompanyDto
+
+@{
+    ViewData["Title"] = "Company Onboarding";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid vh-100 d-flex align-items-center justify-content-center bg-light">
+    <div class="row w-100 justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <!-- Progress Steps -->
+                <div class="bg-primary py-3">
+                    <div class="container-fluid px-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="step active" data-step="1">
+                                <div class="step-circle">1</div>
+                                <div class="step-label">Company Info</div>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step" data-step="2">
+                                <div class="step-circle">2</div>
+                                <div class="step-label">Contact</div>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step" data-step="3">
+                                <div class="step-circle">3</div>
+                                <div class="step-label">Admin User</div>
+                            </div>
+                            <div class="step-line"></div>
+                            <div class="step" data-step="4">
+                                <div class="step-circle">4</div>
+                                <div class="step-label">Verify</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold text-primary">Welcome to EVote</h2>
+                        <p class="text-muted">Set up your company in minutes</p>
+                    </div>
+
+                    <form id="onboardingForm" asp-action="Onboarding" method="post">
+                        <!-- Step 1: Company Information -->
+                        <div class="form-step active" data-step="1">
+                            <h4 class="mb-4">Company Information</h4>
+                            
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label asp-for="CompanyName" class="form-label fw-medium">Company Name *</label>
+                                    <input asp-for="CompanyName" class="form-control form-control-lg rounded-3" placeholder="Enter company name" required />
+                                    <span asp-validation-for="CompanyName" class="text-danger small"></span>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label asp-for="RegistrationNumber" class="form-label fw-medium">Registration Number *</label>
+                                    <input asp-for="RegistrationNumber" class="form-control form-control-lg rounded-3" placeholder="Company registration" required />
+                                    <span asp-validation-for="RegistrationNumber" class="text-danger small"></span>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label asp-for="TaxId" class="form-label fw-medium">Tax ID</label>
+                                    <input asp-for="TaxId" class="form-control form-control-lg rounded-3" placeholder="Tax identification" />
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label asp-for="Industry" class="form-label fw-medium">Industry *</label>
+                                    <select asp-for="Industry" class="form-select form-select-lg rounded-3" required>
+                                        <option value="">Select industry</option>
+                                        <option value="Technology">Technology</option>
+                                        <option value="Healthcare">Healthcare</option>
+                                        <option value="Education">Education</option>
+                                        <option value="Finance">Finance</option>
+                                        <option value="Manufacturing">Manufacturing</option>
+                                        <option value="Retail">Retail</option>
+                                        <option value="Government">Government</option>
+                                        <option value="Non-Profit">Non-Profit</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <span asp-validation-for="Industry" class="text-danger small"></span>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label asp-for="CompanySize" class="form-label fw-medium">Company Size *</label>
+                                    <select asp-for="CompanySize" class="form-select form-select-lg rounded-3" required>
+                                        <option value="">Select size</option>
+                                        <option value="1-10">1-10 employees</option>
+                                        <option value="11-50">11-50 employees</option>
+                                        <option value="51-200">51-200 employees</option>
+                                        <option value="201-500">201-500 employees</option>
+                                        <option value="501-1000">501-1000 employees</option>
+                                        <option value="1000+">1000+ employees</option>
+                                    </select>
+                                    <span asp-validation-for="CompanySize" class="text-danger small"></span>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label asp-for="Website" class="form-label fw-medium">Website</label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text bg-light rounded-start-3">https://</span>
+                                        <input asp-for="Website" class="form-control rounded-end-3" placeholder="www.company.com" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end mt-4">
+                                <button type="button" class="btn btn-primary btn-lg px-5 rounded-3 next-step">
+                                    Next <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Contact Information -->
+                        <div class="form-step" data-step="2">
+                            <h4 class="mb-4">Contact Information</h4>
+                            
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="Address" class="form-label fw-medium">Street Address *</label>
+                                    <input asp-for="Address" class="form-control form-control-lg rounded-3" placeholder="123 Main St" required />
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label asp-for="City" class="form-label fw-medium">City *</label>
+                                    <input asp-for="City" class="form-control form-control-lg rounded-3" placeholder="City" required />
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label asp-for="State" class="form-label fw-medium">State/Province *</label>
+                                    <input asp-for="State" class="form-control form-control-lg rounded-3" placeholder="State" required />
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label asp-for="PostalCode" class="form-label fw-medium">Postal Code *</label>
+                                    <input asp-for="PostalCode" class="form-control form-control-lg rounded-3" placeholder="12345" required />
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label asp-for="Country" class="form-label fw-medium">Country *</label>
+                                    <select asp-for="Country" class="form-select form-select-lg rounded-3" required>
+                                        <option value="">Select country</option>
+                                        <option value="ZA">South Africa</option>
+                                        <option value="US">United States</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="AU">Australia</option>
+                                        <option value="NG">Nigeria</option>
+                                        <option value="KE">Kenya</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label asp-for="PhoneNumber" class="form-label fw-medium">Phone Number *</label>
+                                    <input asp-for="PhoneNumber" class="form-control form-control-lg rounded-3" placeholder="+27 123 456 789" required />
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label asp-for="VerificationApiUrl" class="form-label fw-medium">Voter Verification API URL</label>
+                                    <input asp-for="VerificationApiUrl" class="form-control form-control-lg rounded-3" placeholder="https://api.yoursystem.com/verify" />
+                                    <div class="form-text">External API endpoint for voter verification</div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label asp-for="VerificationApiKey" class="form-label fw-medium">Verification API Key</label>
+                                    <div class="input-group input-group-lg">
+                                        <input asp-for="VerificationApiKey" type="password" class="form-control rounded-start-3" placeholder="API secret key" />
+                                        <button type="button" class="btn btn-outline-secondary toggle-password" tabindex="-1">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-outline-secondary btn-lg px-5 rounded-3 prev-step">
+                                    <i class="bi bi-arrow-left me-2"></i> Back
+                                </button>
+                                <button type="button" class="btn btn-primary btn-lg px-5 rounded-3 next-step">
+                                    Next <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Admin User -->
+                        <div class="form-step" data-step="3">
+                            <h4 class="mb-4">Create Admin User</h4>
+                            
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="AdminFirstName" class="form-label fw-medium">First Name *</label>
+                                    <input asp-for="AdminFirstName" class="form-control form-control-lg rounded-3" placeholder="John" required />
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label asp-for="AdminLastName" class="form-label fw-medium">Last Name *</label>
+                                    <input asp-for="AdminLastName" class="form-control form-control-lg rounded-3" placeholder="Doe" required />
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label asp-for="AdminEmail" class="form-label fw-medium">Email Address *</label>
+                                    <input asp-for="AdminEmail" type="email" class="form-control form-control-lg rounded-3" placeholder="john@company.com" required />
+                                    <span asp-validation-for="AdminEmail" class="text-danger small"></span>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label asp-for="AdminPassword" class="form-label fw-medium">Password *</label>
+                                    <div class="input-group input-group-lg">
+                                        <input asp-for="AdminPassword" type="password" class="form-control rounded-start-3" placeholder="Create password" required id="passwordInput" />
+                                        <button type="button" class="btn btn-outline-secondary toggle-password" tabindex="-1">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="progress mt-2" style="height: 5px;">
+                                        <div class="progress-bar" role="progressbar" style="width: 0%" id="passwordStrength"></div>
+                                    </div>
+                                    <div class="form-text small">Use 8+ characters with letters and numbers</div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label asp-for="ConfirmPassword" class="form-label fw-medium">Confirm Password *</label>
+                                    <input asp-for="ConfirmPassword" type="password" class="form-control form-control-lg rounded-3" placeholder="Confirm password" required />
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="agreeTerms" required />
+                                        <label class="form-check-label" for="agreeTerms">
+                                            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-outline-secondary btn-lg px-5 rounded-3 prev-step">
+                                    <i class="bi bi-arrow-left me-2"></i> Back
+                                </button>
+                                <button type="button" class="btn btn-primary btn-lg px-5 rounded-3 next-step">
+                                    Next <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Verification -->
+                        <div class="form-step" data-step="4">
+                            <h4 class="mb-4">Review & Submit</h4>
+                            
+                            <div class="alert alert-info border-0 rounded-3 mb-4">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-info-circle-fill fs-4 me-3"></i>
+                                    <div>
+                                        <strong>Review your information</strong>
+                                        <p class="mb-0 small">Please verify all details before submitting your registration.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card bg-light border-0 rounded-3 mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title">Summary</h5>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <p class="mb-1"><strong>Company:</strong> <span id="summaryCompany"></span></p>
+                                            <p class="mb-1"><strong>Industry:</strong> <span id="summaryIndustry"></span></p>
+                                            <p class="mb-1"><strong>Size:</strong> <span id="summarySize"></span></p>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <p class="mb-1"><strong>Admin:</strong> <span id="summaryAdmin"></span></p>
+                                            <p class="mb-1"><strong>Email:</strong> <span id="summaryEmail"></span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="confirmSubmit" required />
+                                <label class="form-check-label" for="confirmSubmit">
+                                    I confirm that all information provided is accurate
+                                </label>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-outline-secondary btn-lg px-5 rounded-3 prev-step">
+                                    <i class="bi bi-arrow-left me-2"></i> Back
+                                </button>
+                                <button type="submit" class="btn btn-success btn-lg px-5 rounded-3" id="submitBtn" disabled>
+                                    <span class="spinner-border spinner-border-sm me-2 d-none" id="submitSpinner"></span>
+                                    Complete Registration
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <p class="text-muted small">Already have an account? <a asp-action="Login" class="text-primary">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0.5;
+        transition: all 0.3s ease;
+    }
+    
+    .step.active {
+        opacity: 1;
+    }
+    
+    .step.completed {
+        opacity: 1;
+    }
+    
+    .step-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: white;
+        margin-bottom: 5px;
+        transition: all 0.3s ease;
+    }
+    
+    .step.active .step-circle {
+        background: white;
+        color: #0d6efd;
+    }
+    
+    .step.completed .step-circle {
+        background: #198754;
+        color: white;
+    }
+    
+    .step-label {
+        font-size: 12px;
+        color: white;
+        text-align: center;
+    }
+    
+    .step-line {
+        flex: 1;
+        height: 2px;
+        background: rgba(255,255,255,0.3);
+        margin: 0 10px;
+        margin-bottom: 25px;
+    }
+    
+    .form-step {
+        display: none;
+    }
+    
+    .form-step.active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+    }
+    
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .toggle-password:focus {
+        box-shadow: none;
+    }
+</style>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        $(document).ready(function() {
+            let currentStep = 1;
+            const totalSteps = 4;
+            
+            // Initialize
+            updateSummary();
+            
+            // Next step button
+            $('.next-step').click(function() {
+                if (validateStep(currentStep)) {
+                    if (currentStep < totalSteps) {
+                        currentStep++;
+                        showStep(currentStep);
+                        updateSummary();
+                    }
+                }
+            });
+            
+            // Previous step button
+            $('.prev-step').click(function() {
+                if (currentStep > 1) {
+                    currentStep--;
+                    showStep(currentStep);
+                }
+            });
+            
+            // Password strength
+            $('#passwordInput').on('input', function() {
+                const password = $(this).val();
+                let strength = 0;
+                
+                if (password.length >= 8) strength += 25;
+                if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength += 25;
+                if (password.match(/\d/)) strength += 25;
+                if (password.match(/[^a-zA-Z\d]/)) strength += 25;
+                
+                $('#passwordStrength').css('width', strength + '%');
+                
+                if (strength < 50) {
+                    $('#passwordStrength').removeClass('bg-warning bg-success').addClass('bg-danger');
+                } else if (strength < 75) {
+                    $('#passwordStrength').removeClass('bg-danger bg-success').addClass('bg-warning');
+                } else {
+                    $('#passwordStrength').removeClass('bg-warning bg-danger').addClass('bg-success');
+                }
+            });
+            
+            // Toggle password visibility
+            $('.toggle-password').click(function() {
+                const input = $(this).siblings('input');
+                const icon = $(this).find('i');
+                
+                if (input.attr('type') === 'password') {
+                    input.attr('type', 'text');
+                    icon.removeClass('bi-eye').addClass('bi-eye-slash');
+                } else {
+                    input.attr('type', 'password');
+                    icon.removeClass('bi-eye-slash').addClass('bi-eye');
+                }
+            });
+            
+            // Confirm submit checkbox
+            $('#confirmSubmit').change(function() {
+                $('#submitBtn').prop('disabled', !$(this).is(':checked'));
+            });
+            
+            // Submit form
+            $('#onboardingForm').submit(function(e) {
+                e.preventDefault();
+                
+                if ($(this).valid()) {
+                    $('#submitSpinner').removeClass('d-none');
+                    $('#submitBtn').prop('disabled', true);
+                    
+                    // Mark completed steps
+                    for (let i = 1; i <= totalSteps; i++) {
+                        $(`.step[data-step="${i}"]`).addClass('completed');
+                    }
+                    
+                    this.submit();
+                }
+            });
+            
+            function showStep(step) {
+                $('.form-step').removeClass('active');
+                $(`.form-step[data-step="${step}"]`).addClass('active');
+                
+                $('.step').removeClass('active');
+                $(`.step[data-step="${step}"]`).addClass('active');
+                
+                // Mark previous steps as completed
+                for (let i = 1; i < step; i++) {
+                    $(`.step[data-step="${i}"]`).addClass('completed');
+                }
+            }
+            
+            function validateStep(step) {
+                // Basic validation - check required fields in current step
+                const currentFormStep = $(`.form-step[data-step="${step}"]`);
+                const requiredFields = currentFormStep.find('[required]');
+                let isValid = true;
+                
+                requiredFields.each(function() {
+                    if (!$(this).val()) {
+                        isValid = false;
+                        $(this).addClass('is-invalid');
+                    } else {
+                        $(this).removeClass('is-invalid');
+                    }
+                });
+                
+                if (!isValid) {
+                    toastr.error('Please fill in all required fields');
+                }
+                
+                return isValid;
+            }
+            
+            function updateSummary() {
+                $('#summaryCompany').text($('#CompanyName').val() || 'N/A');
+                $('#summaryIndustry').text($('#Industry').val() || 'N/A');
+                $('#summarySize').text($('#CompanySize').val() || 'N/A');
+                $('#summaryAdmin').text(($('#AdminFirstName').val() || '') + ' ' + ($('#AdminLastName').val() || ''));
+                $('#summaryEmail').text($('#AdminEmail').val() || 'N/A');
+            }
+        });
+    </script>
+}

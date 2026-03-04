@@ -1,0 +1,90 @@
+@model IEnumerable<EVote.Application.DTOs.QuotationDtos.QuotationDto>
+
+@{
+    ViewData["Title"] = "Quotations";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Quotations</h1>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Create New Quotation
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <ul class="nav nav-tabs card-header-tabs">
+                <li class="nav-item">
+                    <a class="nav-link active" asp-action="Index">All Quotations</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-action="PendingApprovals">Pending Approvals</a>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped" id="quotationsTable">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.QuotationNumber)</th>
+                        <th>@Html.DisplayNameFor(model => model.CompanyName)</th>
+                        <th>@Html.DisplayNameFor(model => model.Title)</th>
+                        <th>@Html.DisplayNameFor(model => model.TotalAmount)</th>
+                        <th>@Html.DisplayNameFor(model => model.ValidUntil)</th>
+                        <th>@Html.DisplayNameFor(model => model.Status)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.QuotationNumber</td>
+                            <td>@item.CompanyName</td>
+                            <td>@item.Title</td>
+                            <td>@item.TotalAmount.ToString("C")</td>
+                            <td>@item.ValidUntil.ToString("d")</td>
+                            <td>
+                                <span class="badge bg-@(item.Status == "Approved" ? "success" : item.Status == "Rejected" ? "danger" : item.Status == "ConvertedToInvoice" ? "info" : "warning")">
+                                    @item.Status
+                                </span>
+                            </td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                @if (item.Status == "Draft" || item.Status == "Sent")
+                                {
+                                    <a asp-action="Send" asp-route-id="@item.Id" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </a>
+                                    <a asp-action="Approve" asp-route-id="@item.Id" class="btn btn-sm btn-success">
+                                        <i class="fas fa-check"></i>
+                                    </a>
+                                    <a asp-action="Reject" asp-route-id="@item.Id" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-times"></i>
+                                    </a>
+                                }
+                                @if (item.Status == "Approved")
+                                {
+                                    <a asp-action="ConvertToInvoice" asp-route-id="@item.Id" class="btn btn-sm btn-success">
+                                        <i class="fas fa-file-invoice"></i> Convert to Invoice
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#quotationsTable').DataTable();
+        });
+    </script>
+}

@@ -1,0 +1,70 @@
+@model EVote.Application.DTOs.ElectionDtos.CreateElectionDto
+
+@{
+    ViewData["Title"] = "Create Election";
+}
+
+<div class="container">
+    <h1 class="mb-4">Create Election</h1>
+    
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Election Title *</label>
+            <input asp-for="Title" class="form-control" placeholder="Enter election title" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter election description"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        
+        <input asp-for="CompanyId" type="hidden" />
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="StartDate" class="form-label">Start Date *</label>
+                <input asp-for="StartDate" type="datetime-local" class="form-control" />
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <label asp-for="EndDate" class="form-label">End Date *</label>
+                <input asp-for="EndDate" type="datetime-local" class="form-control" />
+                <span asp-validation-for="EndDate" class="text-danger"></span>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="form-check">
+                    <input asp-for="AllowMultipleVotes" class="form-check-input" />
+                    <label asp-for="AllowMultipleVotes" class="form-check-label">
+                        Allow voters to vote for multiple candidates
+                    </label>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="form-check">
+                    <input asp-for="ShowRealTimeResults" class="form-check-input" />
+                    <label asp-for="ShowRealTimeResults" class="form-check-label">
+                        Show real-time results to voters
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Create Election</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

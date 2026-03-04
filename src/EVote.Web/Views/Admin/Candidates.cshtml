@@ -1,0 +1,604 @@
+@{
+    ViewData["Title"] = "Manage Candidates";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Candidates</h1>
+        <div>
+            <button class="d-none d-sm-inline-block btn btn-sm btn-success shadow-sm me-2" onclick="showImportModal()">
+                <i class="fas fa-file-import fa-sm text-white-50 me-2"></i>Import Candidates
+            </button>
+            <button class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm" onclick="showCreateCandidateModal()">
+                <i class="fas fa-plus fa-sm text-white-50 me-2"></i>Add Candidate
+            </button>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Candidates</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalCandidates">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Active Candidates</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="activeCandidates">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-check fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Pending Approval</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="pendingCandidates">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-clock fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Total Elections</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalElections">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-vote-yea fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h6 class="m-0 font-weight-bold text-primary">All Candidates</h6>
+                </div>
+                <div class="col-md-3">
+                    <select id="electionFilter" class="form-select form-select-sm">
+                        <option value="">All Elections</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="candidatesTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Election</th>
+                            <th>Party/Organization</th>
+                            <th>Qualifications</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create/Edit Candidate Modal -->
+<div class="modal fade" id="candidateModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="candidateModalTitle">Add Candidate</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="candidateForm" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <input type="hidden" id="candidateId" name="id">
+                    <div class="row mb-3">
+                        <div class="col-md-4 text-center">
+                            <div class="mb-3">
+                                <img id="candidateImagePreview" src="~/images/default-avatar.png" class="rounded-circle mb-3" width="120" height="120" style="object-fit: cover;">
+                                <input type="file" class="form-control" id="candidateImage" name="profileImageFile" accept="image/*" onchange="previewImage(this)">
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="candidateName" name="name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Election *</label>
+                                    <select class="form-select" id="candidateElectionId" name="electionId" required>
+                                        <option value="">Select Election</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Party/Organization</label>
+                                <input type="text" class="form-control" id="candidateParty" name="party">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    <h6 class="text-primary mb-3"><i class="fas fa-graduation-cap me-2"></i>Qualifications</h6>
+                    <div class="mb-3">
+                        <label class="form-label">Education Background</label>
+                        <textarea class="form-control" id="candidateEducation" name="educationBackground" rows="2" placeholder="e.g., BSc Computer Science, University of XYZ"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Professional Qualifications</label>
+                        <textarea class="form-control" id="candidateQualifications" name="qualifications" rows="2" placeholder="e.g., CPA, MBA, Professional Certifications"></textarea>
+                    </div>
+                    
+                    <hr>
+                    <h6 class="text-primary mb-3"><i class="fas fa-history me-2"></i>Background & History</h6>
+                    <div class="mb-3">
+                        <label class="form-label">Professional Experience</label>
+                        <textarea class="form-control" id="candidateExperience" name="professionalExperience" rows="3" placeholder="List relevant work experience and positions held"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Political/Community Background</label>
+                        <textarea class="form-control" id="candidateBackground" name="backgroundHistory" rows="3" placeholder="Describe involvement in politics, community service, or relevant organizations"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Vision/Mission Statement</label>
+                        <textarea class="form-control" id="candidateVision" name="visionStatement" rows="3" placeholder="What is your vision for the community/organization?"></textarea>
+                    </div>
+                    
+                    <hr>
+                    <h6 class="text-primary mb-3"><i class="fas fa-link me-2"></i>Additional Information</h6>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="candidateEmail" name="email">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="candidatePhone" name="phoneNumber">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Website/Social Media</label>
+                        <input type="url" class="form-control" id="candidateWebsite" name="website" placeholder="https://">
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="candidateStatus" name="status">
+                                <option value="Pending">Pending Approval</option>
+                                <option value="Active">Active</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Rejection Reason (if rejected)</label>
+                            <input type="text" class="form-control" id="candidateRejectionReason" name="rejectionReason" placeholder="Only if status is Rejected">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Save Candidate
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Import Candidates Modal -->
+<div class="modal fade" id="importModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Import Candidates from CSV</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="importForm" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Election *</label>
+                        <select class="form-select" id="importElectionId" name="electionId" required>
+                            <option value="">Select Election</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">CSV File *</label>
+                        <input type="file" class="form-control" id="importFile" name="file" accept=".csv" required>
+                        <small class="text-muted">CSV format: Name, Party, Email, Phone, Education, Background</small>
+                    </div>
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-info-circle me-2"></i>CSV Format Guide</h6>
+                        <p class="mb-0 small">Required columns: Name, Party (optional)</p>
+                        <p class="mb-0 small">Optional columns: Email, Phone, EducationBackground, Qualifications, BackgroundHistory, ProfessionalExperience, VisionStatement</p>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="importHasHeader" name="hasHeader" checked>
+                        <label class="form-check-label" for="importHasHeader">First row contains headers</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-file-import me-2"></i>Import
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Candidate Details Modal -->
+<div class="modal fade" id="candidateDetailsModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Candidate Profile</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="candidateDetailsContent">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Import Progress Modal -->
+<div class="modal fade" id="importProgressModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Importing Candidates...</h5>
+            </div>
+            <div class="modal-body">
+                <div class="progress mb-3" style="height: 25px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" id="importProgressBar" role="progressbar" style="width: 0%">0%</div>
+                </div>
+                <p class="text-center" id="importProgressText">Processing...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            loadCandidateStats();
+            loadElectionsForSelect();
+            loadCandidates();
+            
+            $('#electionFilter').on('change', function() {
+                $('#candidatesTable').DataTable().column(2).search($(this).val()).draw();
+            });
+        });
+
+        function loadCandidateStats() {
+            $.get('/api/candidates/stats', function(stats) {
+                $('#totalCandidates').text(stats.total);
+                $('#activeCandidates').text(stats.active);
+                $('#pendingCandidates').text(stats.pending);
+                $('#totalElections').text(stats.elections);
+            });
+        }
+
+        function loadElectionsForSelect() {
+            $.get('/api/elections?status=Active', function(elections) {
+                $.each(elections, function(i, election) {
+                    $('#candidateElectionId, #importElectionId').append(
+                        `<option value="${election.id}">${election.title}</option>`
+                    );
+                });
+            });
+        }
+
+        function loadCandidates() {
+            $('#candidatesTable').DataTable({
+                ajax: {
+                    url: '/api/candidates',
+                    dataSrc: ''
+                },
+                columns: [
+                    {
+                        data: 'profileImage',
+                        render: function(data) {
+                            return data 
+                                ? `<img src="${data}" class="rounded-circle" width="40" height="40" style="object-fit: cover;">`
+                                : `<img src="/images/default-avatar.png" class="rounded-circle" width="40" height="40" style="object-fit: cover;">`;
+                        }
+                    },
+                    { data: 'name' },
+                    { data: 'electionTitle' },
+                    { data: 'party' },
+                    { 
+                        data: 'qualifications',
+                        render: function(data) {
+                            return data ? data.substring(0, 50) + (data.length > 50 ? '...' : '') : '-';
+                        }
+                    },
+                    {
+                        data: 'status',
+                        render: function(data) {
+                            const badges = {
+                                'Active': 'bg-success',
+                                'Pending': 'bg-warning',
+                                'Rejected': 'bg-danger'
+                            };
+                            return `<span class="badge ${badges[data]}">${data}</span>`;
+                        }
+                    },
+                    {
+                        data: 'id',
+                        render: function(data, type, row) {
+                            let buttons = `
+                                <div class="btn-group" role="group">
+                                    <button class="btn btn-sm btn-info" onclick="viewCandidate('${data}')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-primary" onclick="editCandidate('${data}')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-success" onclick="approveCandidate('${data}')" ${row.status !== 'Pending' ? 'disabled' : ''}>
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-danger" onclick="deleteCandidate('${data}')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            `;
+                            return buttons;
+                        }
+                    }
+                ]
+            });
+        }
+
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#candidateImagePreview').attr('src', e.target.result);
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function showCreateCandidateModal() {
+            $('#candidateModalTitle').text('Add Candidate');
+            $('#candidateForm')[0].reset();
+            $('#candidateId').val('');
+            $('#candidateImagePreview').attr('src', '/images/default-avatar.png');
+            $('#candidateModal').modal('show');
+        }
+
+        function editCandidate(id) {
+            $.get(`/api/candidates/${id}`, function(candidate) {
+                $('#candidateModalTitle').text('Edit Candidate');
+                $('#candidateId').val(candidate.id);
+                $('#candidateName').val(candidate.name);
+                $('#candidateElectionId').val(candidate.electionId);
+                $('#candidateParty').val(candidate.party);
+                $('#candidateEducation').val(candidate.educationBackground);
+                $('#candidateQualifications').val(candidate.qualifications);
+                $('#candidateExperience').val(candidate.professionalExperience);
+                $('#candidateBackground').val(candidate.backgroundHistory);
+                $('#candidateVision').val(candidate.visionStatement);
+                $('#candidateEmail').val(candidate.email);
+                $('#candidatePhone').val(candidate.phoneNumber);
+                $('#candidateWebsite').val(candidate.website);
+                $('#candidateStatus').val(candidate.status);
+                $('#candidateRejectionReason').val(candidate.rejectionReason || '');
+                
+                if (candidate.profileImage) {
+                    $('#candidateImagePreview').attr('src', candidate.profileImage);
+                }
+                
+                $('#candidateModal').modal('show');
+            });
+        }
+
+        $('#candidateForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            var formData = new FormData(this);
+            
+            var url = $('#candidateId').val() ? `/api/candidates/${$('#candidateId').val()}` : '/api/candidates';
+            var method = $('#candidateId').val() ? 'PUT' : 'POST';
+            
+            $.ajax({
+                url: url,
+                type: method,
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function() {
+                    $('#candidateModal').modal('hide');
+                    $('#candidatesTable').DataTable().ajax.reload();
+                    loadCandidateStats();
+                    toastr.success('Candidate saved successfully!');
+                },
+                error: function(xhr) {
+                    toastr.error('Failed to save candidate: ' + xhr.responseText);
+                }
+            });
+        });
+
+        function showImportModal() {
+            $('#importForm')[0].reset();
+            $('#importModal').modal('show');
+        }
+
+        $('#importForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            $('#importModal').modal('hide');
+            $('#importProgressModal').modal({backdrop: 'static', keyboard: false});
+            
+            var formData = new FormData(this);
+            var progress = 0;
+            var interval = setInterval(function() {
+                progress += 10;
+                if (progress > 90) progress = 90;
+                $('#importProgressBar').css('width', progress + '%').text(progress + '%');
+            }, 200);
+            
+            $.ajax({
+                url: '/api/candidates/import',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    clearInterval(interval);
+                    $('#importProgressBar').css('width', '100%').text('100%');
+                    $('#importProgressText').html(`<strong>Success!</strong> ${response.imported} candidates imported.<br>${response.errors || ''}`);
+                    
+                    setTimeout(function() {
+                        $('#importProgressModal').modal('hide');
+                        $('#candidatesTable').DataTable().ajax.reload();
+                        loadCandidateStats();
+                        toastr.success(`${response.imported} candidates imported successfully!`);
+                    }, 2000);
+                },
+                error: function(xhr) {
+                    clearInterval(interval);
+                    $('#importProgressModal').modal('hide');
+                    toastr.error('Import failed: ' + xhr.responseText);
+                }
+            });
+        });
+
+        function viewCandidate(id) {
+            $.get(`/api/candidates/${id}`, function(candidate) {
+                let statusBadge = {
+                    'Active': '<span class="badge bg-success">Active</span>',
+                    'Pending': '<span class="badge bg-warning">Pending</span>',
+                    'Rejected': '<span class="badge bg-danger">Rejected</span>'
+                };
+                
+                let html = `
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <img src="${candidate.profileImage || '/images/default-avatar.png'}" 
+                                 class="rounded-circle mb-3" width="150" height="150" style="object-fit: cover;">
+                            <h4>${candidate.name}</h4>
+                            <p class="text-muted">${candidate.party || 'Independent'}</p>
+                            ${statusBadge[candidate.status]}
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card mb-3">
+                                <div class="card-header bg-primary text-white">
+                                    <i class="fas fa-graduation-cap me-2"></i>Qualifications
+                                </div>
+                                <div class="card-body">
+                                    <h6>Education Background</h6>
+                                    <p>${candidate.educationBackground || 'Not provided'}</p>
+                                    <h6>Professional Qualifications</h6>
+                                    <p>${candidate.qualifications || 'Not provided'}</p>
+                                </div>
+                            </div>
+                            <div class="card mb-3">
+                                <div class="card-header bg-info text-white">
+                                    <i class="fas fa-history me-2"></i>Background
+                                </div>
+                                <div class="card-body">
+                                    <h6>Professional Experience</h6>
+                                    <p>${candidate.professionalExperience || 'Not provided'}</p>
+                                    <h6>Political/Community Background</h6>
+                                    <p>${candidate.backgroundHistory || 'Not provided'}</p>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header bg-success text-white">
+                                    <i class="fas fa-eye me-2"></i>Vision
+                                </div>
+                                <div class="card-body">
+                                    <p>${candidate.visionStatement || 'Not provided'}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <th>Election</th>
+                                        <td>${candidate.electionTitle}</td>
+                                        <th>Email</th>
+                                        <td>${candidate.email || 'N/A'}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Phone</th>
+                                        <td>${candidate.phoneNumber || 'N/A'}</td>
+                                        <th>Votes Received</th>
+                                        <td>${candidate.voteCount || 0}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                $('#candidateDetailsContent').html(html);
+                $('#candidateDetailsModal').modal('show');
+            });
+        }
+
+        function approveCandidate(id) {
+            $.post(`/api/candidates/${id}/approve`, function() {
+                $('#candidatesTable').DataTable().ajax.reload();
+                loadCandidateStats();
+                toastr.success('Candidate approved!');
+            });
+        }
+
+        function deleteCandidate(id) {
+            if(confirm('Are you sure you want to delete this candidate?')) {
+                $.ajax({
+                    url: `/api/candidates/${id}`,
+                    type: 'DELETE',
+                    success: function() {
+                        $('#candidatesTable').DataTable().ajax.reload();
+                        loadCandidateStats();
+                        toastr.success('Candidate deleted!');
+                    }
+                });
+            }
+        }
+    </script>
+}

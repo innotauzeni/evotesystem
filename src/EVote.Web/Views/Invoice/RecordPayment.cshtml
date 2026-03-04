@@ -1,0 +1,72 @@
+@model EVote.Application.DTOs.InvoiceDtos.CreatePaymentDto
+
+@{
+    ViewData["Title"] = "Record Payment";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Record Payment</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="RecordPayment">
+                        <input type="hidden" asp-for="InvoiceId" />
+                        
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Amount" class="form-label"></label>
+                            <input asp-for="Amount" class="form-control" />
+                            <span asp-validation-for="Amount" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="PaymentMethod" class="form-label"></label>
+                            <select asp-for="PaymentMethod" class="form-select">
+                                <option value="">-- Select Payment Method --</option>
+                                <option value="OnlineCreditCard">Online - Credit Card</option>
+                                <option value="OnlineBankTransfer">Online - Bank Transfer</option>
+                                <option value="OnlinePayPal">Online - PayPal</option>
+                                <option value="DirectBankTransfer">Direct Bank Transfer</option>
+                                <option value="CashAtOffice">Cash at Office</option>
+                                <option value="ChequeAtOffice">Cheque at Office</option>
+                                <option value="BankTransferAtOffice">Bank Transfer at Office</option>
+                            </select>
+                            <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="PaymentReference" class="form-label"></label>
+                            <input asp-for="PaymentReference" class="form-control" />
+                            <span asp-validation-for="PaymentReference" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="PaymentNote" class="form-label"></label>
+                            <textarea asp-for="PaymentNote" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="PaymentNote" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <strong>Payment at Office:</strong> If the customer is paying at your office, select the appropriate "At Office" payment method and provide the staff member's name who received the payment.
+                        </div>
+                        
+                        <div class="d-flex justify-content-end gap-2">
+                            <a asp-action="Details" asp-controller="Invoice" asp-route-id="@Model.InvoiceId" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check"></i> Record Payment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

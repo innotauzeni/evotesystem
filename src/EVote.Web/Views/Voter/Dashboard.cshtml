@@ -1,0 +1,180 @@
+@model EVote.Web.Models.VoterDashboardViewModel
+@{
+    ViewData["Title"] = "Voter Dashboard";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="fw-bold">
+                <i class="bi bi-speedometer2 me-2"></i>Welcome, @Model.Voter.FirstName @Model.Voter.LastName
+            </h2>
+            <p class="text-muted">Manage your voting activities and elections</p>
+        </div>
+    </div>
+
+    <!-- Status Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center py-4">
+                    <div class="display-4 fw-bold text-primary mb-2">
+                        @(Model.HasVoted ? "1" : "0")
+                    </div>
+                    <h5 class="card-title text-muted mb-0">Votes Cast</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center py-4">
+                    <div class="display-4 fw-bold text-success mb-2">@Model.ActiveElections.Count</div>
+                    <h5 class="card-title text-muted mb-0">Active Elections</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center py-4">
+                    <div class="display-4 fw-bold text-info mb-2">@Model.PendingElections.Count</div>
+                    <h5 class="card-title text-muted mb-0">Upcoming Elections</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Elections -->
+    <div class="row mb-4">
+        <div class="col">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-box-seam me-2"></i>Active Elections
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.ActiveElections.Any())
+                    {
+                        <div class="row g-4">
+                            @foreach (var election in Model.ActiveElections)
+                            {
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="card h-100 border-primary">
+                                        <div class="card-body">
+                                            <h5 class="card-title fw-bold">@election.Title</h5>
+                                            <p class="card-text text-muted">@election.Description</p>
+                                            <ul class="list-unstyled mb-3">
+                                                <li><i class="bi bi-calendar-event me-2"></i>Ends: @election.EndDate.ToString("MMM dd, yyyy")</li>
+                                                <li><i class="bi bi-clock me-2"></i>Time remaining: <span class="countdown" data-end="@election.EndDate"></span></li>
+                                            </ul>
+                                            @if (Model.HasVotedInElection(election.Id))
+                                            {
+                                                <button class="btn btn-success w-100" disabled>
+                                                    <i class="bi bi-check-circle me-2"></i>Vote Cast
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <a asp-action="Vote" asp-controller="Vote" asp-route-electionId="@election.Id" class="btn btn-primary w-100">
+                                                    <i class="bi bi-pencil-square me-2"></i>Cast Vote
+                                                </a>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="bi bi-calendar-x text-muted" style="font-size: 3rem;"></i>
+                            <p class="text-muted mt-3">No active elections at the moment</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Elections -->
+    <div class="row">
+        <div class="col">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-info text-white py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-calendar3 me-2"></i>Upcoming Elections
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.PendingElections.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Election</th>
+                                        <th>Description</th>
+                                        <th>Start Date</th>
+                                        <th>End Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var election in Model.PendingElections)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">@election.Title</td>
+                                            <td>@election.Description</td>
+                                            <td>@election.StartDate.ToString("MMM dd, yyyy")</td>
+                                            <td>@election.EndDate.ToString("MMM dd, yyyy")</td>
+                                            <td>
+                                                <span class="badge bg-warning">Upcoming</span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="bi bi-calendar-check text-muted" style="font-size: 3rem;"></i>
+                            <p class="text-muted mt-3">No upcoming elections scheduled</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Countdown timer for elections
+        document.querySelectorAll('.countdown').forEach(element => {
+            const endDate = new Date(element.dataset.end);
+            
+            function updateCountdown() {
+                const now = new Date();
+                const diff = endDate - now;
+                
+                if (diff <= 0) {
+                    element.textContent = 'Ended';
+                    return;
+                }
+                
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                
+                element.textContent = `${days}d ${hours}h ${minutes}m`;
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 60000);
+        });
+    </script>
+}

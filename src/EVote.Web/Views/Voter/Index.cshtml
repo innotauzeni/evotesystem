@@ -1,0 +1,306 @@
+@model IEnumerable<EVote.Application.DTOs.UserDtos.UserDto>
+@{
+    ViewData["Title"] = "Manage Voters";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="text-primary">
+                <i class="fas fa-users me-2"></i>Manage Voters
+            </h2>
+            <p class="text-muted">Manage voter registrations and verification status</p>
+        </div>
+        <div class="col-auto">
+            <a asp-action="Register" class="btn btn-primary">
+                <i class="fas fa-user-plus me-1"></i> Add New Voter
+            </a>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Company</label>
+                    <select id="companyFilter" class="form-select">
+                        <option value="">All Companies</option>
+                        @if (ViewBag.Companies != null)
+                        {
+                            foreach (var company in ViewBag.Companies)
+                            {
+                                <option value="@company.Id">@company.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Status</label>
+                    <select id="statusFilter" class="form-select">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Verified">Verified</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Search</label>
+                    <input type="text" id="searchFilter" class="form-control" placeholder="Search by name, email, or employee ID...">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="button" class="btn btn-outline-primary w-100" onclick="applyFilters()">
+                        <i class="fas fa-filter me-1"></i> Filter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voters Table -->
+    <div class="card shadow">
+        <div class="card-header bg-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Voter List</h5>
+                <div>
+                    <button type="button" class="btn btn-success btn-sm me-1" onclick="exportVoters('excel')">
+                        <i class="fas fa-file-excel me-1"></i> Export Excel
+                    </button>
+                    <button type="button" class="btn btn-info btn-sm" onclick="exportVoters('csv')">
+                        <i class="fas fa-file-csv me-1"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="votersTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>
+                                <input type="checkbox" id="selectAll" onclick="selectAllVoters()">
+                            </th>
+                            <th>Voter</th>
+                            <th>Company</th>
+                            <th>Employee ID</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Registered</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var voter in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="voter-checkbox" value="@voter.Id">
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-circle me-2">
+                                            @voter.FirstName[0]@voter.LastName[0]
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">@voter.FirstName @voter.LastName</div>
+                                            <small class="text-muted">@voter.Email</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>@voter.CompanyName</td>
+                                <td>@voter.EmployeeId</td>
+                                <td>@voter.Department</td>
+                                <td>
+                                    @switch (voter.VerificationStatus)
+                                    {
+                                        case "Pending":
+                                            <span class="badge bg-warning text-dark">
+                                                <i class="fas fa-clock me-1"></i> Pending
+                                            </span>
+                                            break;
+                                        case "Verified":
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check-circle me-1"></i> Verified
+                                            </span>
+                                            break;
+                                        case "Rejected":
+                                            <span class="badge bg-danger">
+                                                <i class="fas fa-times-circle me-1"></i> Rejected
+                                            </span>
+                                            break;
+                                    }
+                                </td>
+                                <td>@voter.CreatedAt.ToString("dd MMM yyyy")</td>
+                                <td>
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" 
+                                                onclick="viewVoter('@voter.Id')" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        @if (voter.VerificationStatus == "Pending")
+                                        {
+                                            <button type="button" class="btn btn-sm btn-outline-success" 
+                                                    onclick="verifyVoter('@voter.Id')" title="Verify">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-outline-danger" 
+                                                    onclick="rejectVoter('@voter.Id')" title="Reject">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        }
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" 
+                                                onclick="sendReminder('@voter.Id')" title="Send Reminder">
+                                            <i class="fas fa-envelope"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    Showing <span id="showingStart">1</span> to <span id="showingEnd">10</span> of <span id="totalCount">@Model.Count()</span> voters
+                </div>
+                <nav>
+                    <ul class="pagination mb-0">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#">Previous</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- View Voter Modal -->
+<div class="modal fade" id="viewVoterModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Voter Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="voterDetails">
+                <!-- Content loaded via AJAX -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .avatar-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        function viewVoter(id) {
+            $.get('/Voter/Details/' + id, function(data) {
+                $('#voterDetails').html(data);
+                $('#viewVoterModal').modal('show');
+            });
+        }
+        
+        function verifyVoter(id) {
+            Swal.fire({
+                title: 'Verify Voter',
+                text: 'Are you sure you want to verify this voter?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#198754',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, verify!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.post('/Voter/Verify/' + id, function(response) {
+                        if (response.success) {
+                            toastr.success(response.message);
+                            setTimeout(function() {
+                                location.reload();
+                            }, 1500);
+                        } else {
+                            toastr.error(response.message);
+                        }
+                    });
+                }
+            });
+        }
+        
+        function rejectVoter(id) {
+            Swal.fire({
+                title: 'Reject Voter',
+                text: 'Please provide a reason for rejection:',
+                input: 'textarea',
+                inputPlaceholder: 'Enter rejection reason...',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Reject',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.post('/Voter/Reject/' + id, { reason: result.value }, function(response) {
+                        if (response.success) {
+                            toastr.success(response.message);
+                            setTimeout(function() {
+                                location.reload();
+                            }, 1500);
+                        } else {
+                            toastr.error(response.message);
+                        }
+                    });
+                }
+            });
+        }
+        
+        function sendReminder(id) {
+            $.post('/Voter/SendReminder/' + id, function(response) {
+                if (response.success) {
+                    toastr.success('Reminder sent successfully');
+                } else {
+                    toastr.error(response.message);
+                }
+            });
+        }
+        
+        function selectAllVoters() {
+            var isChecked = $('#selectAll').prop('checked');
+            $('.voter-checkbox').prop('checked', isChecked);
+        }
+        
+        function applyFilters() {
+            // Implement filter logic
+            toastr.info('Filters applied');
+        }
+        
+        function exportVoters(format) {
+            toastr.info('Exporting voters as ' + format.toUpperCase());
+        }
+    </script>
+}

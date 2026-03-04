@@ -1,0 +1,201 @@
+@model EVote.Web.Controllers.ElectionDetailViewModel
+@{
+    ViewData["Title"] = "Election Details";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-0">@Model.Election.Title</h3>
+                    <div class="btn-group">
+                        @if (User.IsInRole("SuperAdmin") || User.IsInRole("CompanyAdmin") || User.IsInRole("ElectionManager"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@Model.Election.Id" class="btn btn-primary btn-sm">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <a asp-action="Manage" asp-route-id="@Model.Election.Id" class="btn btn-info btn-sm">
+                                <i class="fas fa-cogs"></i> Manage
+                            </a>
+                            <a asp-action="Results" asp-route-id="@Model.Election.Id" class="btn btn-success btn-sm">
+                                <i class="fas fa-chart-bar"></i> Results
+                            </a>
+                        }
+                        <a asp-action="Index" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h4>Election Information</h4>
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Description:</strong></td>
+                                    <td>@(Model.Election.Description ?? "No description provided")</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Start Date:</strong></td>
+                                    <td>@Model.Election.StartDate.ToString("dddd, MMMM dd, yyyy 'at' HH:mm")</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>End Date:</strong></td>
+                                    <td>@Model.Election.EndDate.ToString("dddd, MMMM dd, yyyy 'at' HH:mm")</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Status:</strong></td>
+                                    <td>
+                                        @if (Model.Election.IsActive && Model.Election.IsPublished)
+                                        {
+                                            <span class="badge badge-success">Active</span>
+                                        }
+                                        else if (Model.Election.IsPublished)
+                                        {
+                                            <span class="badge badge-warning">Published but Inactive</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-secondary">Draft</span>
+                                        }
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Multiple Votes:</strong></td>
+                                    <td>
+                                        @if (Model.Election.AllowMultipleVotes)
+                                        {
+                                            <span class="badge badge-info">Allowed</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-secondary">Not Allowed</span>
+                                        }
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Real-time Results:</strong></td>
+                                    <td>
+                                        @if (Model.Election.ShowRealTimeResults)
+                                        {
+                                            <span class="badge badge-info">Enabled</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-secondary">Disabled</span>
+                                        }
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Created:</strong></td>
+                                    <td>@Model.Election.CreatedAt.ToString("dddd, MMMM dd, yyyy 'at' HH:mm")</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Vote Statistics</h5>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <h3 class="text-primary">@Model.TotalVotes</h3>
+                                            <small class="text-muted">Total Votes</small>
+                                        </div>
+                                        <div class="col-6">
+                                            <h3 class="text-info">@Model.Candidates.Count</h3>
+                                            <small class="text-muted">Candidates</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-12">
+                            <h4>Candidates</h4>
+                            @if (Model.Candidates.Any())
+                            {
+                                <div class="row">
+                                    @foreach (var candidate in Model.Candidates.OrderByDescending(c => c.VoteCount))
+                                    {
+                                        <div class="col-md-6 col-lg-4 mb-3">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <div class="d-flex align-items-center">
+                                                        @if (!string.IsNullOrEmpty(candidate.PhotoUrl))
+                                                        {
+                                                            <img src="@candidate.PhotoUrl" alt="@candidate.Name" class="rounded-circle me-3" style="width: 50px; height: 50px; object-fit: cover;">
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                                                <i class="fas fa-user text-white"></i>
+                                                            </div>
+                                                        }
+                                                        <div class="flex-grow-1">
+                                                            <h6 class="card-title mb-1">@candidate.Name</h6>
+                                                            <small class="text-muted">@candidate.CurrentPosition</small>
+                                                        </div>
+                                                        <div class="text-end">
+                                                            <h5 class="mb-0 text-primary">@candidate.VoteCount</h5>
+                                                            <small class="text-muted">votes</small>
+                                                        </div>
+                                                    </div>
+                                                    @if (!string.IsNullOrEmpty(candidate.Description))
+                                                    {
+                                                        <p class="card-text mt-2 small">@candidate.Description</p>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i>
+                                    No candidates have been added to this election yet.
+                                    @if (User.IsInRole("SuperAdmin") || User.IsInRole("CompanyAdmin") || User.IsInRole("ElectionManager"))
+                                    {
+                                        <a asp-controller="Candidate" asp-action="Create" asp-route-electionId="@Model.Election.Id" class="btn btn-primary btn-sm ms-2">
+                                            Add Candidates
+                                        </a>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    @if (Model.Election.IsActive && Model.Election.IsPublished && User.IsInRole("Voter"))
+                    {
+                        <hr />
+                        <div class="row">
+                            <div class="col-12 text-center">
+                                <h4>Ready to Vote?</h4>
+                                <p class="text-muted">Cast your vote for this election</p>
+                                <a asp-controller="Vote" asp-action="CastVote" asp-route-electionId="@Model.Election.Id" class="btn btn-success btn-lg">
+                                    <i class="fas fa-vote-yea"></i> Cast Your Vote
+                                </a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Add any JavaScript for interactive features
+        $(document).ready(function() {
+            // Initialize tooltips if needed
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    </script>
+}

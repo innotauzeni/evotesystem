@@ -1,0 +1,258 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.web\\views\\company\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|solutionrelative:src\\evote.web\\views\\company\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3036C2B7-06B8-43AA-92FD-13DC4ACAAEEA}|src\\EVote.Application\\EVote.Application.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.application\\dtos\\companydtos\\companydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3036C2B7-06B8-43AA-92FD-13DC4ACAAEEA}|src\\EVote.Application\\EVote.Application.csproj|solutionrelative:src\\evote.application\\dtos\\companydtos\\companydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.web\\views\\vote\\confirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|solutionrelative:src\\evote.web\\views\\vote\\confirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.web\\controllers\\invoicecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|solutionrelative:src\\evote.web\\controllers\\invoicecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.web\\controllers\\candidatescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|solutionrelative:src\\evote.web\\controllers\\candidatescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3036C2B7-06B8-43AA-92FD-13DC4ACAAEEA}|src\\EVote.Application\\EVote.Application.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.application\\services\\companyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3036C2B7-06B8-43AA-92FD-13DC4ACAAEEA}|src\\EVote.Application\\EVote.Application.csproj|solutionrelative:src\\evote.application\\services\\companyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1A582B51-626E-461D-AA02-C3F1E17EE337}|src\\EVote.Infrastructure\\EVote.Infrastructure.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.infrastructure\\repositories\\companyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1A582B51-626E-461D-AA02-C3F1E17EE337}|src\\EVote.Infrastructure\\EVote.Infrastructure.csproj|solutionrelative:src\\evote.infrastructure\\repositories\\companyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.web\\views\\invoice\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|solutionrelative:src\\evote.web\\views\\invoice\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.web\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|solutionrelative:src\\evote.web\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.web\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|solutionrelative:src\\evote.web\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.web\\views\\candidate\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|solutionrelative:src\\evote.web\\views\\candidate\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|solutionrelative:src\\evote.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.web\\controllers\\electioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|solutionrelative:src\\evote.web\\controllers\\electioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|c:\\users\\innoc\\documents\\scormmanagement\\evote\\src\\evote.web\\views\\companies\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{02F99B9D-A384-41EF-A453-FDF166C59BA5}|src\\EVote.Web\\EVote.Web.csproj|solutionrelative:src\\evote.web\\views\\companies\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Views\\Company\\Index.cshtml",
+              "RelativeDocumentMoniker": "src\\EVote.Web\\Views\\Company\\Index.cshtml",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Views\\Company\\Index.cshtml",
+              "RelativeToolTip": "src\\EVote.Web\\Views\\Company\\Index.cshtml",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAtwJoAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-01T03:25:32.078Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Confirmation.cshtml",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Views\\Vote\\Confirmation.cshtml",
+              "RelativeDocumentMoniker": "src\\EVote.Web\\Views\\Vote\\Confirmation.cshtml",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Views\\Vote\\Confirmation.cshtml",
+              "RelativeToolTip": "src\\EVote.Web\\Views\\Vote\\Confirmation.cshtml",
+              "ViewState": "AgIAACwAAAAAAAAAAAAAADgAAABpAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-31T12:03:29.565Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CandidatesController.cs",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Controllers\\CandidatesController.cs",
+              "RelativeDocumentMoniker": "src\\EVote.Web\\Controllers\\CandidatesController.cs",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Controllers\\CandidatesController.cs",
+              "RelativeToolTip": "src\\EVote.Web\\Controllers\\CandidatesController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T11:57:55.419Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CompanyService.cs",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Application\\Services\\CompanyService.cs",
+              "RelativeDocumentMoniker": "src\\EVote.Application\\Services\\CompanyService.cs",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Application\\Services\\CompanyService.cs",
+              "RelativeToolTip": "src\\EVote.Application\\Services\\CompanyService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T11:56:07.469Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CompanyRepository.cs",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Infrastructure\\Repositories\\CompanyRepository.cs",
+              "RelativeDocumentMoniker": "src\\EVote.Infrastructure\\Repositories\\CompanyRepository.cs",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Infrastructure\\Repositories\\CompanyRepository.cs",
+              "RelativeToolTip": "src\\EVote.Infrastructure\\Repositories\\CompanyRepository.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T11:55:36.251Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Views\\Invoice\\Create.cshtml",
+              "RelativeDocumentMoniker": "src\\EVote.Web\\Views\\Invoice\\Create.cshtml",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Views\\Invoice\\Create.cshtml",
+              "RelativeToolTip": "src\\EVote.Web\\Views\\Invoice\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-31T11:52:00.477Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "InvoiceController.cs",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Controllers\\InvoiceController.cs",
+              "RelativeDocumentMoniker": "src\\EVote.Web\\Controllers\\InvoiceController.cs",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Controllers\\InvoiceController.cs",
+              "RelativeToolTip": "src\\EVote.Web\\Controllers\\InvoiceController.cs",
+              "ViewState": "AgIAAKUAAAAAAAAAAAAcwLgAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T11:51:36.495Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "src\\EVote.Web\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "src\\EVote.Web\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T11:49:05.335Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Views\\Candidate\\Edit.cshtml",
+              "RelativeDocumentMoniker": "src\\EVote.Web\\Views\\Candidate\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Views\\Candidate\\Edit.cshtml",
+              "RelativeToolTip": "src\\EVote.Web\\Views\\Candidate\\Edit.cshtml",
+              "ViewState": "AgIAAIEAAAAAAAAAAAAAAIgAAABXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-31T10:50:14.135Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ElectionController.cs",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Controllers\\ElectionController.cs",
+              "RelativeDocumentMoniker": "src\\EVote.Web\\Controllers\\ElectionController.cs",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Controllers\\ElectionController.cs",
+              "RelativeToolTip": "src\\EVote.Web\\Controllers\\ElectionController.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAAADcAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T06:56:50.927Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "src\\EVote.Web\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "src\\EVote.Web\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAlwFQAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T06:54:20.822Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Program.cs",
+              "RelativeDocumentMoniker": "src\\EVote.Web\\Program.cs",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Program.cs",
+              "RelativeToolTip": "src\\EVote.Web\\Program.cs",
+              "ViewState": "AgIAAPEAAAAAAAAAAAAAABABAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T06:54:36.928Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CompanyDto.cs",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Application\\DTOs\\CompanyDtos\\CompanyDto.cs",
+              "RelativeDocumentMoniker": "src\\EVote.Application\\DTOs\\CompanyDtos\\CompanyDto.cs",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Application\\DTOs\\CompanyDtos\\CompanyDto.cs",
+              "RelativeToolTip": "src\\EVote.Application\\DTOs\\CompanyDtos\\CompanyDto.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAABQAAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T06:52:39.173Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Views\\Companies\\Index.cshtml",
+              "RelativeDocumentMoniker": "src\\EVote.Web\\Views\\Companies\\Index.cshtml",
+              "ToolTip": "C:\\Users\\innoc\\Documents\\ScormManagement\\evote\\src\\EVote.Web\\Views\\Companies\\Index.cshtml",
+              "RelativeToolTip": "src\\EVote.Web\\Views\\Companies\\Index.cshtml",
+              "ViewState": "AgIAALcAAAAAAAAAAAD4v74AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-31T06:47:17.383Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

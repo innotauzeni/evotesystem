@@ -1,0 +1,251 @@
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_AuthLayout";
+}
+@model LoginDto
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-logo">
+                <i class="bi bi-person-check-fill"></i>
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to EVote System</p>
+        </div>
+
+        <form asp-action="Login" asp-route-returnUrl="@Context.Request.Query["returnUrl"].FirstOrDefault()">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Email" class="form-control" placeholder="Email address" required />
+                <label asp-for="Email">
+                    <i class="bi bi-envelope me-2"></i>Email Address
+                </label>
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Password" class="form-control" type="password" placeholder="Password" required />
+                <label asp-for="Password">
+                    <i class="bi bi-lock me-2"></i>Password
+                </label>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                    <input asp-for="RememberMe" class="form-check-input" id="rememberMe" />
+                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                </div>
+                <a asp-action="ForgotPassword" class="text-decoration-none small">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg mb-3">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+            </button>
+
+            <div class="divider">
+                <span>or continue with</span>
+            </div>
+
+            <div class="social-login">
+                <button type="button" class="btn btn-outline-secondary">
+                    <i class="bi bi-google"></i> Google
+                </button>
+                <button type="button" class="btn btn-outline-secondary">
+                    <i class="bi bi-microsoft"></i> Microsoft
+                </button>
+            </div>
+
+            <p class="text-center mt-4 mb-0">
+                Don't have an account?
+                <a asp-action="Register" asp-route-returnUrl="@Context.Request.Query["returnUrl"].FirstOrDefault()" class="text-decoration-none fw-bold">
+                    Sign Up
+                </a>
+            </p>
+        </form>
+    </div>
+</div>
+
+@section Styles {
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+    }
+
+    .auth-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .auth-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        width: 100%;
+        max-width: 420px;
+        backdrop-filter: blur(10px);
+    }
+
+    .auth-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .auth-logo {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 30px;
+        color: white;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .auth-header h2 {
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 5px;
+        font-size: 1.8rem;
+    }
+
+    .auth-header p {
+        color: #6c757d;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .form-floating {
+        position: relative;
+    }
+
+    .form-floating > .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 1rem 0.75rem;
+        height: auto;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-floating > .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+
+    .form-floating > label {
+        color: #6c757d;
+        font-size: 0.9rem;
+        padding: 1rem 0.75rem;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    }
+
+    .divider {
+        display: flex;
+        align-items: center;
+        margin: 25px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #e9ecef;
+    }
+
+    .divider span {
+        padding: 0 15px;
+        color: #6c757d;
+        font-size: 0.85rem;
+        background: white;
+    }
+
+    .social-login {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .social-login .btn {
+        flex: 1;
+        padding: 10px;
+        border-radius: 12px;
+        border: 2px solid #e9ecef;
+        background: white;
+        color: #6c757d;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .social-login .btn:hover {
+        border-color: #667eea;
+        color: #667eea;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-check-input:checked {
+        background-color: #667eea;
+        border-color: #667eea;
+    }
+
+    .text-danger {
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+    }
+
+    a {
+        color: #667eea;
+        transition: color 0.3s ease;
+    }
+
+    a:hover {
+        color: #5a6fd8;
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 480px) {
+        .auth-card {
+            padding: 30px 20px;
+            margin: 10px;
+        }
+        
+        .auth-header h2 {
+            font-size: 1.5rem;
+        }
+        
+        .social-login {
+            flex-direction: column;
+        }
+    }
+</style>
+}

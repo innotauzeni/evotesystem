@@ -1,0 +1,352 @@
+@model EVote.Web.Controllers.ElectionManageViewModel
+@{
+    ViewData["Title"] = "Manage Election";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-0">Manage: @Model.Election.Title</h3>
+                    <div class="btn-group">
+                        <a asp-action="Details" asp-route-id="@Model.Election.Id" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-arrow-left"></i> Back to Details
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@Model.Election.Id" class="btn btn-primary btn-sm">
+                            <i class="fas fa-edit"></i> Edit Election
+                        </a>
+                        <a asp-action="Results" asp-route-id="@Model.Election.Id" class="btn btn-success btn-sm">
+                            <i class="fas fa-chart-bar"></i> View Results
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Election Status Overview -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="card bg-primary text-white">
+                                <div class="card-body text-center">
+                                    <h4>@Model.Candidates.Count</h4>
+                                    <p class="mb-0">Candidates</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-info text-white">
+                                <div class="card-body text-center">
+                                    <h4>@Model.TotalVoters</h4>
+                                    <p class="mb-0">Eligible Voters</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-success text-white">
+                                <div class="card-body text-center">
+                                    <h4>@Model.VotedUsers</h4>
+                                    <p class="mb-0">Votes Cast</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-warning text-white">
+                                <div class="card-body text-center">
+                                    <h4>@(Model.TotalVoters > 0 ? Math.Round((double)Model.VotedUsers / Model.TotalVoters * 100, 1) : 0)%</h4>
+                                    <p class="mb-0">Turnout</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Election Controls -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">Election Controls</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h6>Publication Status</h6>
+                                            <div class="btn-group" role="group">
+                                                <button type="button" 
+                                                        class="btn @(Model.Election.IsPublished ? "btn-success" : "btn-outline-success")" 
+                                                        onclick="togglePublish(@Model.Election.Id, true)">
+                                                    <i class="fas fa-eye"></i> Published
+                                                </button>
+                                                <button type="button" 
+                                                        class="btn @(!Model.Election.IsPublished ? "btn-secondary" : "btn-outline-secondary")" 
+                                                        onclick="togglePublish(@Model.Election.Id, false)">
+                                                    <i class="fas fa-eye-slash"></i> Draft
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6>Election Status</h6>
+                                            <div class="btn-group" role="group">
+                                                <button type="button" 
+                                                        class="btn @(Model.Election.IsActive ? "btn-success" : "btn-outline-success")" 
+                                                        onclick="startElection(@Model.Election.Id)"
+                                                        @(Model.Election.IsActive ? "disabled" : "")>
+                                                    <i class="fas fa-play"></i> Start
+                                                </button>
+                                                <button type="button" 
+                                                        class="btn @(Model.Election.IsActive ? "btn-danger" : "btn-outline-danger")" 
+                                                        onclick="stopElection(@Model.Election.Id)"
+                                                        @(!Model.Election.IsActive ? "disabled" : "")>
+                                                    <i class="fas fa-stop"></i> Stop
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-3">
+                                        <div class="col-12">
+                                            <div class="alert alert-info">
+                                                <i class="fas fa-info-circle"></i>
+                                                <strong>Current Status:</strong>
+                                                @if (Model.Election.IsActive && Model.Election.IsPublished)
+                                                {
+                                                    <span class="badge badge-success">Live - Voters can cast votes</span>
+                                                }
+                                                else if (Model.Election.IsPublished)
+                                                {
+                                                    <span class="badge badge-warning">Published but Inactive</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge badge-secondary">Draft - Not visible to voters</span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidates Management -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5 class="card-title mb-0">Candidates</h5>
+                                    <a asp-controller="Candidate" asp-action="Create" asp-route-electionId="@Model.Election.Id" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-plus"></i> Add Candidate
+                                    </a>
+                                </div>
+                                <div class="card-body">
+                                    @if (Model.Candidates.Any())
+                                    {
+                                        <div class="table-responsive">
+                                            <table class="table table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Photo</th>
+                                                        <th>Name</th>
+                                                        <th>Position</th>
+                                                        <th>Votes</th>
+                                                        <th>Status</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var candidate in Model.Candidates.OrderByDescending(c => c.VoteCount))
+                                                    {
+                                                        <tr>
+                                                            <td>
+                                                                @if (!string.IsNullOrEmpty(candidate.PhotoUrl))
+                                                                {
+                                                                    <img src="@candidate.PhotoUrl" alt="@candidate.Name" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                                                                }
+                                                                else
+                                                                {
+                                                                    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                                        <i class="fas fa-user text-white"></i>
+                                                                    </div>
+                                                                }
+                                                            </td>
+                                                            <td><strong>@candidate.Name</strong></td>
+                                                            <td>@(candidate.CurrentPosition ?? "N/A")</td>
+                                                            <td>
+                                                                <span class="badge badge-primary">@candidate.VoteCount</span>
+                                                            </td>
+                                                            <td>
+                                                                @if (candidate.Status == EVote.Core.Entities.CandidateStatus.Approved)
+                                                                {
+                                                                    <span class="badge badge-success">Approved</span>
+                                                                }
+                                                                else if (candidate.Status == EVote.Core.Entities.CandidateStatus.Pending)
+                                                                {
+                                                                    <span class="badge badge-warning">Pending</span>
+                                                                }
+                                                                else if (candidate.Status == EVote.Core.Entities.CandidateStatus.Rejected)
+                                                                {
+                                                                    <span class="badge badge-danger">Rejected</span>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <span class="badge badge-secondary">Withdrawn</span>
+                                                                }
+                                                            </td>
+                                                            <td>
+                                                                <div class="btn-group btn-group-sm">
+                                                                    <a asp-controller="Candidate" asp-action="Details" asp-route-id="@candidate.Id" class="btn btn-info btn-sm">
+                                                                        <i class="fas fa-eye"></i>
+                                                                    </a>
+                                                                    <a asp-controller="Candidate" asp-action="Edit" asp-route-id="@candidate.Id" class="btn btn-primary btn-sm">
+                                                                        <i class="fas fa-edit"></i>
+                                                                    </a>
+                                                                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteCandidate(@candidate.Id, '@candidate.Name')">
+                                                                        <i class="fas fa-trash"></i>
+                                                                    </button>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-info-circle"></i>
+                                            No candidates have been added to this election yet.
+                                            <a asp-controller="Candidate" asp-action="Create" asp-route-electionId="@Model.Election.Id" class="btn btn-primary btn-sm ms-2">
+                                                Add First Candidate
+                                            </a>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bulk Actions -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">Bulk Actions</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="btn-group" role="group">
+                                        <a asp-controller="Candidate" asp-action="Import" asp-route-electionId="@Model.Election.Id" class="btn btn-info">
+                                            <i class="fas fa-upload"></i> Import Candidates
+                                        </a>
+                                        <button type="button" class="btn btn-warning" onclick="exportResults(@Model.Election.Id)">
+                                            <i class="fas fa-download"></i> Export Results
+                                        </button>
+                                        <button type="button" class="btn btn-danger" onclick="confirmDeleteElection(@Model.Election.Id, '@Model.Election.Title')">
+                                            <i class="fas fa-trash"></i> Delete Election
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePublish(electionId, publish) {
+            $.post('@Url.Action("Publish", "Election")', { id: electionId, publish: publish })
+                .done(function(data) {
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert('Error: ' + data.message);
+                    }
+                })
+                .fail(function() {
+                    alert('Error updating election status');
+                });
+        }
+
+        function toggleActive(electionId, active) {
+            // This would need to be implemented in the controller
+            alert('Active status toggle not yet implemented');
+        }
+
+        function startElection(electionId) {
+            if (confirm('Are you sure you want to start this election? Voters will be able to cast votes.')) {
+                $.post('@Url.Action("Start", "Election")', { id: electionId })
+                    .done(function(data) {
+                        if (data.success) {
+                            location.reload();
+                            alert(data.message);
+                        } else {
+                            alert('Error: ' + data.message);
+                        }
+                    })
+                    .fail(function() {
+                        alert('Error starting election');
+                    });
+            }
+        }
+
+        function stopElection(electionId) {
+            if (confirm('Are you sure you want to stop this election? This will prevent further voting.')) {
+                $.post('@Url.Action("Stop", "Election")', { id: electionId })
+                    .done(function(data) {
+                        if (data.success) {
+                            location.reload();
+                            alert(data.message);
+                        } else {
+                            alert('Error: ' + data.message);
+                        }
+                    })
+                    .fail(function() {
+                        alert('Error stopping election');
+                    });
+            }
+        }
+
+        function deleteCandidate(candidateId, candidateName) {
+            if (confirm('Are you sure you want to delete candidate "' + candidateName + '"? This action cannot be undone.')) {
+                $.post('@Url.Action("Delete", "Candidate")', { id: candidateId })
+                    .done(function(data) {
+                        if (data.success) {
+                            location.reload();
+                        } else {
+                            alert('Error: ' + data.message);
+                        }
+                    })
+                    .fail(function() {
+                        alert('Error deleting candidate');
+                    });
+            }
+        }
+
+        function exportResults(electionId) {
+            // Show format selection modal or dropdown
+            var format = prompt('Choose export format:\n1. CSV (default)\n2. JSON\n\nEnter "csv" or "json":', 'csv');
+            if (format && (format.toLowerCase() === 'csv' || format.toLowerCase() === 'json')) {
+                window.open('@Url.Action("ExportResults", "Election")?id=' + electionId + '&format=' + format.toLowerCase(), '_blank');
+            } else if (format !== null) {
+                alert('Invalid format. Please choose "csv" or "json".');
+            }
+        }
+
+        function confirmDeleteElection(electionId, electionTitle) {
+            if (confirm('Are you sure you want to delete the election "' + electionTitle + '"? This will also delete all candidates and votes. This action cannot be undone.')) {
+                $.post('@Url.Action("Delete", "Election")', { id: electionId })
+                    .done(function(data) {
+                        if (data.success) {
+                            window.location.href = '@Url.Action("Index", "Election")';
+                        } else {
+                            alert('Error: ' + data.message);
+                        }
+                    })
+                    .fail(function() {
+                        alert('Error deleting election');
+                    });
+            }
+        }
+    </script>
+}

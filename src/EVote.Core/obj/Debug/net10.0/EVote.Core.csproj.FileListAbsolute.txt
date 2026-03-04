@@ -1,0 +1,12 @@
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Core\bin\Debug\net10.0\EVote.Core.deps.json
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Core\bin\Debug\net10.0\EVote.Core.dll
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Core\bin\Debug\net10.0\EVote.Core.pdb
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Core\obj\Debug\net10.0\EVote.Core.csproj.AssemblyReference.cache
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Core\obj\Debug\net10.0\EVote.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Core\obj\Debug\net10.0\EVote.Core.AssemblyInfoInputs.cache
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Core\obj\Debug\net10.0\EVote.Core.AssemblyInfo.cs
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Core\obj\Debug\net10.0\EVote.Core.csproj.CoreCompileInputs.cache
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Core\obj\Debug\net10.0\EVote.Core.dll
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Core\obj\Debug\net10.0\refint\EVote.Core.dll
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Core\obj\Debug\net10.0\EVote.Core.pdb
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Core\obj\Debug\net10.0\ref\EVote.Core.dll

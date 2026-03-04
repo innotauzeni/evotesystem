@@ -1,0 +1,113 @@
+@model EVote.Application.DTOs.InvoiceDtos.CreateInvoiceDto
+
+@{
+    ViewData["Title"] = "Create Invoice";
+    // var invoices = ViewBag.Companies as List<Company>;
+}
+
+<div class="container">
+    <h1 class="mb-4">Create Invoice</h1>
+    
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="CompanyId" class="form-label">Company</label>
+                <select asp-for="CompanyId" class="form-select" asp-items="ViewBag.Companies">
+                    <option value="">Select Company</option>
+                </select>
+                <span asp-validation-for="CompanyId" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <label asp-for="Title" class="form-label">Title</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="DueDate" class="form-label">Due Date</label>
+                <input asp-for="DueDate" type="date" class="form-control" />
+                <span asp-validation-for="DueDate" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <label asp-for="SubscriptionMonths" class="form-label">Subscription Months</label>
+                <input asp-for="SubscriptionMonths" type="number" class="form-control" min="1" value="1" />
+                <span asp-validation-for="SubscriptionMonths" class="text-danger"></span>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="VoterCount" class="form-label">Voter Count</label>
+                <input asp-for="VoterCount" type="number" class="form-control" />
+                <span asp-validation-for="VoterCount" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <label asp-for="ElectionCount" class="form-label">Election Count</label>
+                <input asp-for="ElectionCount" type="number" class="form-control" />
+                <span asp-validation-for="ElectionCount" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <label asp-for="TaxRate" class="form-label">Tax Rate (%)</label>
+                <input asp-for="TaxRate" type="number" class="form-control" step="0.01" min="0" />
+                <span asp-validation-for="TaxRate" class="text-danger"></span>
+            </div>
+        </div>
+        
+        <h5 class="mt-4 mb-3">Billing Details</h5>
+        
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="BillingContactName" class="form-label">Contact Name</label>
+                <input asp-for="BillingContactName" class="form-control" />
+                <span asp-validation-for="BillingContactName" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <label asp-for="BillingContactEmail" class="form-label">Contact Email</label>
+                <input asp-for="BillingContactEmail" type="email" class="form-control" />
+                <span asp-validation-for="BillingContactEmail" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <label asp-for="BillingAddress" class="form-label">Billing Address</label>
+                <input asp-for="BillingAddress" class="form-control" />
+                <span asp-validation-for="BillingAddress" class="text-danger"></span>
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label asp-for="Notes" class="form-label">Notes</label>
+            <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+            <span asp-validation-for="Notes" class="text-danger"></span>
+        </div>
+        
+        <div class="mb-3">
+            <label asp-for="TermsAndConditions" class="form-label">Terms and Conditions</label>
+            <textarea asp-for="TermsAndConditions" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="TermsAndConditions" class="text-danger"></span>
+        </div>
+        
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Create Invoice</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

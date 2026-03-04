@@ -1,0 +1,17 @@
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\bin\Debug\net10.0\EVote.Infrastructure.deps.json
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\bin\Debug\net10.0\EVote.Infrastructure.runtimeconfig.json
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\bin\Debug\net10.0\EVote.Infrastructure.dll
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\bin\Debug\net10.0\EVote.Infrastructure.pdb
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\bin\Debug\net10.0\EVote.Core.dll
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\bin\Debug\net10.0\EVote.Core.pdb
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\obj\Debug\net10.0\EVote.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\obj\Debug\net10.0\EVote.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\obj\Debug\net10.0\EVote.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\obj\Debug\net10.0\EVote.Infrastructure.AssemblyInfo.cs
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\obj\Debug\net10.0\EVote.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\obj\Debug\net10.0\EVote.In.DE733C8F.Up2Date
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\obj\Debug\net10.0\EVote.Infrastructure.dll
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\obj\Debug\net10.0\refint\EVote.Infrastructure.dll
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\obj\Debug\net10.0\EVote.Infrastructure.pdb
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\obj\Debug\net10.0\EVote.Infrastructure.genruntimeconfig.cache
+C:\Users\innoc\Documents\ScormManagement\evote\src\EVote.Infrastructure\obj\Debug\net10.0\ref\EVote.Infrastructure.dll

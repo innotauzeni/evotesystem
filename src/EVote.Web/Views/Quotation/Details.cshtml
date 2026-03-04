@@ -1,0 +1,153 @@
+@model EVote.Application.DTOs.QuotationDtos.QuotationDto
+
+@{
+    ViewData["Title"] = $"Quotation {Model.QuotationNumber}";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Quotation @Model.QuotationNumber</h1>
+        <div>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to List
+            </a>
+            @if (Model.Status == "Approved")
+            {
+                <a asp-action="ConvertToInvoice" asp-route-id="@Model.Id" class="btn btn-success">
+                    <i class="fas fa-file-invoice"></i> Convert to Invoice
+                </a>
+            }
+            @if (Model.Status == "Draft" || Model.Status == "Sent")
+            {
+                <a asp-action="Send" asp-route-id="@Model.Id" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Send
+                </a>
+                <a asp-action="Approve" asp-route-id="@Model.Id" class="btn btn-success">
+                    <i class="fas fa-check"></i> Approve
+                </a>
+                <a asp-action="Reject" asp-route-id="@Model.Id" class="btn btn-danger">
+                    <i class="fas fa-times"></i> Reject
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Quotation Details</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Title)</dt>
+                        <dd class="col-sm-9">@Model.Title</dd>
+                        
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CompanyName)</dt>
+                        <dd class="col-sm-9">@Model.CompanyName</dd>
+                        
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt>
+                        <dd class="col-sm-9">@Model.Description</dd>
+                        
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IssueDate)</dt>
+                        <dd class="col-sm-9">@Model.IssueDate.ToString("d")</dd>
+                        
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ValidUntil)</dt>
+                        <dd class="col-sm-9">@Model.ValidUntil.ToString("d")</dd>
+                        
+                        <dt class="col-sm-3">Status</dt>
+                        <dd class="col-sm-9">
+                            <span class="badge bg-@(Model.Status == "Approved" ? "success" : Model.Status == "Rejected" ? "danger" : Model.Status == "ConvertedToInvoice" ? "info" : "warning")">
+                                @Model.Status
+                            </span>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Quotation Items</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Type</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr>
+                                    <td>@item.Description</td>
+                                    <td>@item.ItemType</td>
+                                    <td>@item.Quantity</td>
+                                    <td>@item.UnitPrice.ToString("C")</td>
+                                    <td>@item.TotalPrice.ToString("C")</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4" class="text-end"><strong>SubTotal:</strong></td>
+                                <td>@Model.SubTotal.ToString("C")</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="text-end"><strong>Tax (@Model.TaxRate%):</strong></td>
+                                <td>@Model.TaxAmount.ToString("C")</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="text-end"><strong>Total:</strong></td>
+                                <td><strong>@Model.TotalAmount.ToString("C")</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">System Usage Estimate</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-6">Estimated Voters:</dt>
+                        <dd class="col-6">@Model.EstimatedVoterCount?.ToString("N0") ?? "N/A"</dd>
+                        
+                        <dt class="col-6">Estimated Elections:</dt>
+                        <dd class="col-6">@Model.EstimatedElectionCount?.ToString("N0") ?? "N/A"</dd>
+                        
+                        <dt class="col-6">Storage Estimate:</dt>
+                        <dd class="col-6">@Model.EstimatedStorageFormatted</dd>
+                        
+                        <dt class="col-6">Subscription Tier:</dt>
+                        <dd class="col-6">@Model.SubscriptionTier</dd>
+                        
+                        <dt class="col-6">Duration:</dt>
+                        <dd class="col-6">@Model.SubscriptionMonths months</dd>
+                    </dl>
+                </div>
+            </div>
+
+            @if (Model.ConvertedToInvoiceId.HasValue)
+            {
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Conversion Info</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>This quotation has been converted to Invoice #@Model.ConvertedToInvoiceId</p>
+                        <p>Converted on: @Model.ConvertedToInvoiceDate?.ToString("d")</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

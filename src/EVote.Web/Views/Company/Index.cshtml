@@ -1,0 +1,176 @@
+@using EVote.Core.Entities
+@model CompanyDashboardViewModel
+@{
+    ViewData["Title"] = "Company Dashboard";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold"><i class="bi bi-building"></i> @Model.Company.Name</h2>
+        <p class="text-muted">@Model.Company.Description</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-clipboard-check text-primary" style="font-size: 3rem;"></i>
+                <h3 class="card-title mt-3">@Model.ActiveElections</h3>
+                <p class="card-text text-muted">Active Elections</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-people text-success" style="font-size: 3rem;"></i>
+                <h3 class="card-title mt-3">@Model.TotalUsers</h3>
+                <p class="card-text text-muted">Total Voters</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-bar-chart text-info" style="font-size: 3rem;"></i>
+                <h3 class="card-title mt-3">@Model.Elections.Count()</h3>
+                <p class="card-text text-muted">Total Elections</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-clipboard-list"></i> Recent Elections</h5>
+                <a asp-controller="Election" asp-action="Create" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-circle"></i> New Election
+                </a>
+            </div>
+            <div class="card-body">
+                @if (Model.Elections.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Status</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var election in Model.Elections.Take(5))
+                                {
+                                    <tr>
+                                        <td>
+                                            <a asp-controller="Election" asp-action="Details" asp-route-id="@election.Id">
+                                                @election.Title
+                                            </a>
+                                        </td>
+                                        <td>
+                                            @if (election.IsPublished)
+                                            {
+                                                <span class="badge bg-success">Published</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning">Draft</span>
+                                            }
+                                        </td>
+                                        <td>@election.StartDate.ToString("MMM dd, yyyy")</td>
+                                        <td>@election.EndDate.ToString("MMM dd, yyyy")</td>
+                                        <td>
+                                            <a asp-controller="Election" asp-action="Manage" asp-route-id="@election.Id" class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-gear"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="bi bi-clipboard-x text-muted" style="font-size: 3rem;"></i>
+                        <p class="text-muted mt-3">No elections created yet</p>
+                        <a asp-controller="Election" asp-action="Create" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Create Your First Election
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-sliders"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a asp-controller="Election" asp-action="Create" class="btn btn-outline-primary">
+                        <i class="bi bi-plus-circle"></i> Create Election
+                    </a>
+                    <a asp-controller="Company" asp-action="Edit" asp-route-id="@Model.Company.Id" class="btn btn-outline-secondary">
+                        <i class="bi bi-pencil"></i> Edit Company Profile
+                    </a>
+                    <a asp-controller="Company" asp-action="Users" asp-route-id="@Model.Company.Id" class="btn btn-outline-info">
+                        <i class="bi bi-people"></i> Manage Users
+                    </a>
+                    <a asp-controller="Company" asp-action="Onboarding" asp-route-id="@Model.Company.Id" class="btn btn-outline-warning">
+                        <i class="bi bi-gear-wide-connected"></i> Settings & Verification
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Onboarding Status</h5>
+            </div>
+            <div class="card-body">
+                @{
+                    var progress = (Model.Company.OnboardingStep ?? 1) * 20;
+                }
+                <div class="progress mb-3" style="height: 25px;">
+                    <div class="progress-bar" role="progressbar" style="width: @progress%">
+                        Step @Model.Company.OnboardingStep of 5
+                    </div>
+                </div>
+                <p class="text-muted small">
+                <p class="text-muted small">
+                    @{
+                        var status = Model.Company.OnboardingStatus.ToString();
+                    }
+                    @if (status == OnboardingStatus.Completed.ToString())
+                    {
+                        <span class="text-success"><i class="bi bi-check-circle"></i> Onboarding completed!</span>
+                    }
+                    else if (status == OnboardingStatus.InProgress.ToString())
+                    {
+                        <span><i class="bi bi-hourglass-split"></i> Please complete your setup</span>
+                    }
+                    else
+                    {
+                        <span><i class="bi bi-exclamation-circle"></i> Start the onboarding process</span>
+                    }
+                </p>
+                @if (status != OnboardingStatus.Completed.ToString())
+                {
+                    <a asp-controller="Company" asp-action="Onboarding" asp-route-id="@Model.Company.Id" class="btn btn-primary btn-sm w-100">
+                        Continue Setup
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

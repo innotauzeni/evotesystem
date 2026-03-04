@@ -1,0 +1,273 @@
+@model EVote.Web.Controllers.ElectionResultsViewModel
+@{
+    ViewData["Title"] = "Election Results";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-0">Results: @Model.Election.Title</h3>
+                    <div class="btn-group">
+                        <a asp-action="Details" asp-route-id="@Model.Election.Id" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-arrow-left"></i> Back to Details
+                        </a>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-success btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="@Url.Action("ExportResults", "Election", new { id = Model.Election.Id, format = "csv" })" target="_blank">
+                                    <i class="fas fa-file-csv"></i> Export as CSV
+                                </a></li>
+                                <li><a class="dropdown-item" href="@Url.Action("ExportResults", "Election", new { id = Model.Election.Id, format = "json" })" target="_blank">
+                                    <i class="fas fa-file-code"></i> Export as JSON
+                                </a></li>
+                            </ul>
+                        </div>
+                        <button onclick="window.print()" class="btn btn-info btn-sm">
+                            <i class="fas fa-print"></i> Print Results
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Election Summary -->
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <h5>Election Information</h5>
+                            <p class="text-muted">@Model.Election.Description</p>
+                            <p><strong>Voting Period:</strong> @Model.Election.StartDate.ToString("MMM dd, yyyy HH:mm") - @Model.Election.EndDate.ToString("MMM dd, yyyy HH:mm")</p>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h4 class="text-primary">@Model.TotalVotes</h4>
+                                    <p class="mb-0">Total Votes Cast</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Winner Announcement -->
+                    @if (Model.Winner != null && Model.TotalVotes > 0)
+                    {
+                        <div class="alert alert-success">
+                            <div class="row align-items-center">
+                                <div class="col-auto">
+                                    <i class="fas fa-trophy fa-2x text-warning"></i>
+                                </div>
+                                <div class="col">
+                                    <h5 class="alert-heading mb-1">Winner</h5>
+                                    <p class="mb-0">
+                                        <strong>@Model.Winner.Name</strong> 
+                                        @if (!string.IsNullOrEmpty(Model.Winner.CurrentPosition))
+                                        {
+                                            <span class="text-muted">(@Model.Winner.CurrentPosition)</span>
+                                        }
+                                        with <strong>@Model.Winner.VoteCount votes</strong>
+                                        (@(Model.TotalVotes > 0 ? Math.Round((double)Model.Winner.VoteCount / Model.TotalVotes * 100, 1) : 0)%)
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Results Chart -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h5>Detailed Results</h5>
+                            @if (Model.Candidates.Any() && Model.TotalVotes > 0)
+                            {
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Rank</th>
+                                                <th>Candidate</th>
+                                                <th>Position</th>
+                                                <th>Votes</th>
+                                                <th>Percentage</th>
+                                                <th>Visual</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{
+                                                int rank = 1;
+                                            }
+                                            @foreach (var candidate in Model.Candidates)
+                                            {
+                                                var percentage = Model.TotalVotes > 0 ? Math.Round((double)candidate.VoteCount / Model.TotalVotes * 100, 1) : 0;
+                                                <tr>
+                                                    <td>
+                                                        @if (rank == 1 && candidate.VoteCount > 0)
+                                                        {
+                                                            <i class="fas fa-trophy text-warning"></i>
+                                                        }
+                                                        else if (rank == 2)
+                                                        {
+                                                            <i class="fas fa-medal text-secondary"></i>
+                                                        }
+                                                        else if (rank == 3)
+                                                        {
+                                                            <i class="fas fa-medal text-warning"></i>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="badge badge-light">@rank</span>
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        <div class="d-flex align-items-center">
+                                                            @if (!string.IsNullOrEmpty(candidate.PhotoUrl))
+                                                            {
+                                                                <img src="@candidate.PhotoUrl" alt="@candidate.Name" class="rounded-circle me-2" style="width: 40px; height: 40px; object-fit: cover;">
+                                                            }
+                                                            else
+                                                            {
+                                                                <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                                                                    <i class="fas fa-user text-white"></i>
+                                                                </div>
+                                                            }
+                                                            <strong>@candidate.Name</strong>
+                                                        </div>
+                                                    </td>
+                                                    <td>@(candidate.CurrentPosition ?? "N/A")</td>
+                                                    <td><strong>@candidate.VoteCount</strong></td>
+                                                    <td>@percentage%</td>
+                                                    <td>
+                                                        <div class="progress" style="height: 20px;">
+                                                            <div class="progress-bar @(rank == 1 ? "bg-success" : rank == 2 ? "bg-info" : "bg-secondary")" 
+                                                                 role="progressbar" 
+                                                                 style="width: @percentage%" 
+                                                                 aria-valuenow="@percentage" 
+                                                                 aria-valuemin="0" 
+                                                                 aria-valuemax="100">
+                                                                @if (percentage > 10)
+                                                                {
+                                                                    <span>@percentage%</span>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                rank++;
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else if (Model.TotalVotes == 0)
+                            {
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i>
+                                    No votes have been cast for this election yet.
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    No candidates found for this election.
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Chart Visualization -->
+                    @if (Model.Candidates.Any() && Model.TotalVotes > 0)
+                    {
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h5>Visual Chart</h5>
+                                <canvas id="resultsChart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="card-footer text-muted">
+                    <small>
+                        Results generated on @DateTime.Now.ToString("dddd, MMMM dd, yyyy 'at' HH:mm")
+                        | Election Status: 
+                        @if (Model.Election.IsActive && Model.Election.IsPublished)
+                        {
+                            <span class="badge badge-success">Active</span>
+                        }
+                        else if (Model.Election.IsPublished)
+                        {
+                            <span class="badge badge-warning">Ended</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-secondary">Draft</span>
+                        }
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        @if (Model.Candidates.Any() && Model.TotalVotes > 0)
+        {
+            <text>
+            // Chart.js configuration
+            const ctx = document.getElementById('resultsChart').getContext('2d');
+            const chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [@Html.Raw(string.Join(",", Model.Candidates.Select(c => $"'{c.Name}'")))],
+                    datasets: [{
+                        label: 'Votes',
+                        data: [@string.Join(",", Model.Candidates.Select(c => c.VoteCount))],
+                        backgroundColor: [
+                            'rgba(40, 167, 69, 0.8)',
+                            'rgba(23, 162, 184, 0.8)',
+                            'rgba(108, 117, 125, 0.8)',
+                            'rgba(255, 193, 7, 0.8)',
+                            'rgba(220, 53, 69, 0.8)',
+                            'rgba(102, 16, 242, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(40, 167, 69, 1)',
+                            'rgba(23, 162, 184, 1)',
+                            'rgba(108, 117, 125, 1)',
+                            'rgba(255, 193, 7, 1)',
+                            'rgba(220, 53, 69, 1)',
+                            'rgba(102, 16, 242, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const percentage = (@Model.TotalVotes > 0 ? Math.Round((double)context.parsed.y / Model.TotalVotes * 100, 1) : 0);
+                                    return context.parsed.y + ' votes (' + percentage + '%)';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            </text>
+        }
+    </script>
+}

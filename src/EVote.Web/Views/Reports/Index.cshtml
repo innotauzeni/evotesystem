@@ -1,0 +1,109 @@
+@model EVote.Web.Controllers.ReportsIndexViewModel
+@{
+    ViewData["Title"] = "Reports Dashboard";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Reports Dashboard</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Statistics Cards -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="card bg-primary text-white">
+                                <div class="card-body text-center">
+                                    <h2>@Model.TotalElections</h2>
+                                    <p class="mb-0">Total Elections</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-success text-white">
+                                <div class="card-body text-center">
+                                    <h2>@Model.ActiveElections</h2>
+                                    <p class="mb-0">Active Elections</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-info text-white">
+                                <div class="card-body text-center">
+                                    <h2>@Model.TotalCompanies</h2>
+                                    <p class="mb-0">Companies</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-warning text-white">
+                                <div class="card-body text-center">
+                                    <h2>@Model.TotalVotes</h2>
+                                    <p class="mb-0">Total Votes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Available Reports -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h4>Available Reports</h4>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">
+                                                <i class="fas fa-chart-bar text-primary"></i> Election Summary
+                                            </h5>
+                                            <p class="card-text">Comprehensive overview of all elections with results and statistics.</p>
+                                            <div class="btn-group">
+                                                <a asp-action="ElectionSummary" class="btn btn-primary">View Report</a>
+                                                <div class="btn-group" role="group">
+                                                    <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">
+                                                        Export
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" asp-action="ExportElectionSummary" asp-route-format="csv">CSV</a></li>
+                                                        <li><a class="dropdown-item" asp-action="ExportElectionSummary" asp-route-format="json">JSON</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">
+                                                <i class="fas fa-clock text-success"></i> Voting Activity
+                                            </h5>
+                                            <p class="card-text">Detailed voting patterns and activity analysis for specific elections.</p>
+                                            <button class="btn btn-success" onclick="selectElectionForActivity()">
+                                                Select Election
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function selectElectionForActivity() {
+            // This would show a modal or redirect to election selection
+            var electionId = prompt('Enter Election ID for voting activity report:');
+            if (electionId && !isNaN(electionId)) {
+                window.location.href = '@Url.Action("VotingActivity", "Reports")?electionId=' + electionId;
+            }
+        }
+    </script>
+}

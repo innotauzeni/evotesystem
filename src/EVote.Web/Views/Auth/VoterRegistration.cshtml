@@ -1,0 +1,265 @@
+@model EVote.Web.Models.VoterRegistrationViewModel
+@{
+    ViewData["Title"] = "Voter Registration";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-4">
+                <i class="fas fa-user-check fa-3x text-success mb-3"></i>
+                <h2>Voter Registration</h2>
+                <p class="text-muted">Register to vote in your company's elections</p>
+            </div>
+
+            @if (ViewBag.ShowVerification == true)
+            {
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-building me-2"></i>Company Verification
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="verificationForm" asp-action="VerifyCompany" method="post">
+                            @Html.AntiForgeryToken()
+                            <div class="mb-3">
+                                <label class="form-label">Company Verification Method</label>
+                                <select class="form-select" name="verificationMethod" id="verificationMethod">
+                                    <option value="idNumber">South African ID Number</option>
+                                    <option value="employeeNumber">Employee Number</option>
+                                    <option value="email">Company Email Domain</option>
+                                    <option value="api">External System API</option>
+                                </select>
+                            </div>
+
+                            <div id="idNumberSection">
+                                <div class="mb-3">
+                                    <label class="form-label">South African ID Number</label>
+                                    <input type="text" class="form-control" name="idNumber" 
+                                           placeholder="13-digit ID number" maxlength="13">
+                                    <div class="form-text">Enter your 13-digit South African ID number</div>
+                                </div>
+                            </div>
+
+                            <div id="employeeSection" class="d-none">
+                                <div class="mb-3">
+                                    <label class="form-label">Employee Number</label>
+                                    <input type="text" class="form-control" name="employeeNumber" 
+                                           placeholder="Enter your employee number">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Company Name</label>
+                                    <select class="form-select" name="companyId">
+                                        <option value="">Select your company...</option>
+                                        @foreach (var company in ViewBag.Companies)
+                                        {
+                                            <option value="@company.Id">@company.Name</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="emailSection" class="d-none">
+                                <div class="mb-3">
+                                    <label class="form-label">Company Email</label>
+                                    <input type="email" class="form-control" name="companyEmail" 
+                                           placeholder="your.name@company.com">
+                                    <div class="form-text">Enter your official company email address</div>
+                                </div>
+                            </div>
+
+                            <div id="apiSection" class="d-none">
+                                <div class="mb-3">
+                                    <label class="form-label">External System Reference</label>
+                                    <input type="text" class="form-control" name="externalReference" 
+                                           placeholder="Reference ID from your HR system">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">API Key (Optional)</label>
+                                    <input type="password" class="form-control" name="apiKey" 
+                                           placeholder="Your organization's API key">
+                                </div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-search me-2"></i> Verify Eligibility
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="verificationResult" class="mt-4 d-none">
+                            <div class="alert alert-success d-flex align-items-center">
+                                <i class="fas fa-check-circle fa-2x me-3"></i>
+                                <div>
+                                    <h5 class="alert-heading">Verification Successful!</h5>
+                                    <p class="mb-0">You are eligible to register as a voter.</p>
+                                </div>
+                            </div>
+                            <div class="d-grid mt-3">
+                                <button class="btn btn-outline-success" onclick="showRegistrationForm()">
+                                    Continue Registration <i class="fas fa-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div id="registrationForm" class="card border-0 shadow-sm @(ViewBag.ShowVerification == true ? "d-none" : "")">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user-edit text-success me-2"></i>Voter Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="RegisterVoter" method="post" id="voterForm">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="verificationToken" value="@ViewBag.VerificationToken" />
+
+                        <div class="row g-3">
+                            <!-- Personal Information -->
+                            <div class="col-12">
+                                <h6 class="text-success mb-3">
+                                    <i class="fas fa-user me-1"></i> Personal Information
+                                </h6>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-control" asp-for="FirstName" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-control" asp-for="LastName" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" asp-for="Email" required>
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" asp-for="PhoneNumber" 
+                                       placeholder="+27 82 123 4567">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">ID Number</label>
+                                <input type="text" class="form-control" asp-for="IdNumber" maxlength="13">
+                                <span asp-validation-for="IdNumber" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" asp-for="DateOfBirth">
+                                <div class="form-text">Required for age verification</div>
+                            </div>
+
+                            <!-- Company Information (Auto-filled after verification) -->
+                            <div class="col-12 mt-4">
+                                <h6 class="text-success mb-3">
+                                    <i class="fas fa-building me-1"></i> Company Information
+                                </h6>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Company</label>
+                                <select class="form-select" asp-for="CompanyId" required>
+                                    <option value="">Select your company...</option>
+                                    @foreach (var company in ViewBag.Companies)
+                                    {
+                                        <option value="@company.Id">@company.Name</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Department</label>
+                                <input type="text" class="form-control" asp-for="Department" 
+                                       placeholder="e.g., IT, Finance, HR">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Employee Number</label>
+                                <input type="text" class="form-control" asp-for="EmployeeNumber">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Job Title</label>
+                                <input type="text" class="form-control" asp-for="JobTitle">
+                            </div>
+
+                            <!-- Election Selection -->
+                            <div class="col-12 mt-4">
+                                <h6 class="text-success mb-3">
+                                    <i class="fas fa-vote-yea me-1"></i> Election Participation
+                                </h6>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Select Election to Vote In</label>
+                                <select class="form-select" asp-for="ElectionId" required>
+                                    <option value="">Choose an election...</option>
+                                    @foreach (var election in ViewBag.Elections)
+                                    {
+                                        <option value="@election.Id">
+                                            @election.Name - @election.CompanyName
+                                            (@election.StartDate.ToString("dd MMM yyyy"))
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+
+                            <!-- Terms and Conditions -->
+                            <div class="col-12 mt-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                                    <label class="form-check-label" for="termsCheck">
+                                        I confirm that I am eligible to vote and the information provided is accurate.
+                                        I understand that providing false information may result in disqualification.
+                                    </label>
+                                </div>
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" id="privacyCheck" required>
+                                    <label class="form-check-label" for="privacyCheck">
+                                        I agree to the <a href="/privacy">Privacy Policy</a> and 
+                                        <a href="/terms">Terms of Service</a>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-success btn-lg">
+                                        <i class="fas fa-user-plus me-2"></i> Register as Voter
+                                    </button>
+                                    <a href="/" class="btn btn-outline-secondary">
+                                        <i class="fas fa-home me-1"></i> Back to Home
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus, .form-select:focus {
+        border-color: #198754;
+        box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+    }
+</style>
+
+@section Scripts {
+    <script src="~/js/voter-registration.js"></script>
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

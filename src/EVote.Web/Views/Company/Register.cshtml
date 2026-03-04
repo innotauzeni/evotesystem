@@ -1,0 +1,590 @@
+
+@model CreateCompanyDto
+
+@{
+    ViewData["Title"] = "Company Registration";
+    Layout = "_Layout";
+}
+
+
+<div class="container-fluid px-0">
+    <!-- Progress Steps -->
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="progress-steps d-flex justify-content-between">
+                    <div class="step active" data-step="1">
+                        <div class="step-circle"><i class="fas fa-building"></i></div>
+                        <span class="step-label">Company Info</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-circle"><i class="fas fa-user-tie"></i></div>
+                        <span class="step-label">Admin Details</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-circle"><i class="fas fa-cogs"></i></div>
+                        <span class="step-label">Settings</span>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-circle"><i class="fas fa-check"></i></div>
+                        <span class="step-label">Complete</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-gradient-primary text-white py-4">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <h3 class="mb-0"><i class="fas fa-building me-2"></i>Register Your Company</h3>
+                                <p class="mb-0 opacity-75">Set up your organization for secure voting</p>
+                            </div>
+                            <img src="~/images/company-registration.svg" alt="Company" class="registration-icon" style="width: 80px;">
+                        </div>
+                    </div>
+                    <div class="card-body p-5">
+                        <form id="companyRegistrationForm" asp-action="Register" method="post" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                            <!-- Step 1: Company Information -->
+                            <div class="form-step" id="step1">
+                                <h4 class="mb-4 text-primary"><i class="fas fa-building me-2"></i>Company Information</h4>
+                                
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input asp-for="CompanyName" class="form-control" placeholder="Company Name" required />
+                                            <label asp-for="CompanyName">Company Name *</label>
+                                            <span asp-validation-for="CompanyName" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input asp-for="RegistrationNumber" class="form-control" placeholder="Registration Number" required />
+                                            <label asp-for="RegistrationNumber">Registration Number *</label>
+                                            <span asp-validation-for="RegistrationNumber" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input asp-for="TaxId" class="form-control" placeholder="Tax ID" />
+                                            <label asp-for="TaxId">Tax ID / VAT Number</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <select asp-for="Industry" class="form-select" required>
+                                                <option value="">Select Industry</option>
+                                                <option value="Technology">Technology</option>
+                                                <option value="Healthcare">Healthcare</option>
+                                                <option value="Education">Education</option>
+                                                <option value="Finance">Finance</option>
+                                                <option value="Manufacturing">Manufacturing</option>
+                                                <option value="Retail">Retail</option>
+                                                <option value="Government">Government</option>
+                                                <option value="NonProfit">Non-Profit</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                            <label asp-for="Industry">Industry *</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-floating">
+                                            <textarea asp-for="Address" class="form-control" placeholder="Address" style="height: 100px;" required></textarea>
+                                            <label asp-for="Address">Company Address *</label>
+                                            <span asp-validation-for="Address" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-floating">
+                                            <input asp-for="City" class="form-control" placeholder="City" required />
+                                            <label asp-for="City">City *</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-floating">
+                                            <input asp-for="State" class="form-control" placeholder="State/Province" required />
+                                            <label asp-for="State">State/Province *</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-floating">
+                                            <input asp-for="PostalCode" class="form-control" placeholder="Postal Code" required />
+                                            <label asp-for="PostalCode">Postal Code *</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input asp-for="Country" class="form-control" placeholder="Country" required />
+                                            <label asp-for="Country">Country *</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input asp-for="Website" class="form-control" placeholder="Website" />
+                                            <label asp-for="Website">Website</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Company Logo</label>
+                                        <div class="upload-area border rounded p-4 text-center" id="logoUploadArea">
+                                            <input type="file" asp-for="LogoFile" class="d-none" accept="image/*" id="logoInput" />
+                                            <div class="upload-content">
+                                                <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                                <p class="mb-2">Drag & drop your logo here or click to browse</p>
+                                                <small class="text-muted">PNG, JPG up to 5MB</small>
+                                            </div>
+                                            <img id="logoPreview" class="img-fluid mt-3 d-none" style="max-height: 150px;" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-end mt-4">
+                                    <button type="button" class="btn btn-primary btn-lg" onclick="nextStep(2)">
+                                        Next: Admin Details <i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Admin Details -->
+                            <div class="form-step d-none" id="step2">
+                                <h4 class="mb-4 text-primary"><i class="fas fa-user-tie me-2"></i>Administrator Details</h4>
+                                
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input asp-for="AdminFirstName" class="form-control" placeholder="First Name" required />
+                                            <label asp-for="AdminFirstName">First Name *</label>
+                                            <span asp-validation-for="AdminFirstName" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input asp-for="AdminLastName" class="form-control" placeholder="Last Name" required />
+                                            <label asp-for="AdminLastName">Last Name *</label>
+                                            <span asp-validation-for="AdminLastName" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input asp-for="AdminEmail" class="form-control" type="email" placeholder="Email" required />
+                                            <label asp-for="AdminEmail">Email Address *</label>
+                                            <span asp-validation-for="AdminEmail" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input asp-for="AdminPhone" class="form-control" placeholder="Phone" />
+                                            <label asp-for="AdminPhone">Phone Number</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input asp-for="AdminPassword" class="form-control" type="password" placeholder="Password" required minlength="8" />
+                                            <label asp-for="AdminPassword">Password *</label>
+                                            <span asp-validation-for="AdminPassword" class="text-danger"></span>
+                                        </div>
+                                        <div class="password-strength mt-2">
+                                            <div class="progress" style="height: 5px;">
+                                                <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input asp-for="ConfirmPassword" class="form-control" type="password" placeholder="Confirm Password" required />
+                                            <label asp-for="ConfirmPassword">Confirm Password *</label>
+                                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-floating">
+                                            <input asp-for="JobTitle" class="form-control" placeholder="Job Title" />
+                                            <label asp-for="JobTitle">Job Title</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-secondary" onclick="prevStep(1)">
+                                        <i class="fas fa-arrow-left me-2"></i>Back
+                                    </button>
+                                    <button type="button" class="btn btn-primary btn-lg" onclick="nextStep(3)">
+                                        Next: Settings <i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Voting Settings -->
+                            <div class="form-step d-none" id="step3">
+                                <h4 class="mb-4 text-primary"><i class="fas fa-cogs me-2"></i>Voting Configuration</h4>
+                                
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <select asp-for="VoterVerificationType" class="form-select" required>
+                                                <option value="Manual">Manual Verification</option>
+                                                <option value="EmailDomain">Email Domain Verification</option>
+                                                <option value="APIIntegration">API Integration</option>
+                                                <option value="UploadList">Upload Approved List</option>
+                                            </select>
+                                            <label asp-for="VoterVerificationType">Voter Verification Method *</label>
+                                            <small class="text-muted">How will you verify eligible voters?</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input asp-for="VerificationApiUrl" class="form-control" placeholder="API URL" />
+                                            <label asp-for="VerificationApiUrl">Verification API URL</label>
+                                            <small class="text-muted">If using API integration</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input asp-for="AllowedEmailDomains" class="form-control" placeholder="domain.com, company.org" />
+                                            <label asp-for="AllowedEmailDomains">Allowed Email Domains</label>
+                                            <small class="text-muted">Comma-separated for domain verification</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <select asp-for="ElectionType" class="form-select">
+                                                <option value="SingleChoice">Single Choice Voting</option>
+                                                <option value="MultipleChoice">Multiple Choice Voting</option>
+                                                <option value="RankedChoice">Ranked Choice Voting</option>
+                                                <option value="Proxy">Proxy Voting</option>
+                                            </select>
+                                            <label asp-for="ElectionType">Default Election Type</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check form-switch">
+                                            <input asp-for="AllowProxyVoting" class="form-check-input" />
+                                            <label asp-for="AllowProxyVoting" class="form-check-label">Allow Proxy Voting</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check form-switch">
+                                            <input asp-for="RequireTwoFactorAuth" class="form-check-input" />
+                                            <label asp-for="RequireTwoFactorAuth" class="form-check-label">Require Two-Factor Authentication for Voters</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check form-switch">
+                                            <input asp-for="EnableAuditTrail" class="form-check-input" />
+                                            <label asp-for="EnableAuditTrail" class="form-check-label">Enable Detailed Audit Trail</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mt-3">
+                                        <label class="form-label">Data Retention Period</label>
+                                        <select asp-for="DataRetentionDays" class="form-select" style="max-width: 300px;">
+                                            <option value="90">90 Days</option>
+                                            <option value="180">180 Days</option>
+                                            <option value="365" selected>1 Year</option>
+                                            <option value="730">2 Years</option>
+                                            <option value="0">Indefinite</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-secondary" onclick="prevStep(2)">
+                                        <i class="fas fa-arrow-left me-2"></i>Back
+                                    </button>
+                                    <button type="button" class="btn btn-primary btn-lg" onclick="nextStep(4)">
+                                        Next: Review <i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 4: Review & Submit -->
+                            <div class="form-step d-none" id="step4">
+                                <h4 class="mb-4 text-primary"><i class="fas fa-clipboard-check me-2"></i>Review & Submit</h4>
+                                
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Please review your information before submitting. You can go back to make changes.
+                                </div>
+
+                                <div class="card mb-4">
+                                    <div class="card-header bg-light">
+                                        <h5 class="mb-0"><i class="fas fa-building me-2"></i>Company Information</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <p><strong>Company Name:</strong> <span id="reviewCompanyName"></span></p>
+                                                <p><strong>Registration:</strong> <span id="reviewRegistrationNumber"></span></p>
+                                                <p><strong>Industry:</strong> <span id="reviewIndustry"></span></p>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <p><strong>Email:</strong> <span id="reviewAdminEmail"></span></p>
+                                                <p><strong>Admin:</strong> <span id="reviewAdminName"></span></p>
+                                                <p><strong>Verification:</strong> <span id="reviewVerificationType"></span></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-4">
+                                    <div class="card-header bg-light">
+                                        <h5 class="mb-0"><i class="fas fa-file-contract me-2"></i>Terms & Conditions</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-check">
+                                            <input asp-for="AcceptTerms" class="form-check-input" type="checkbox" required />
+                                            <label asp-for="AcceptTerms" class="form-check-label">
+                                                I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a> and <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a>
+                                            </label>
+                                            <span asp-validation-for="AcceptTerms" class="text-danger d-block"></span>
+                                        </div>
+                                        <div class="form-check mt-2">
+                                            <input asp-for="AcceptPrivacyPolicy" class="form-check-input" type="checkbox" required />
+                                            <label asp-for="AcceptPrivacyPolicy" class="form-check-label">
+                                                I consent to the processing of personal data in accordance with the Privacy Policy
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-secondary" onclick="prevStep(3)">
+                                        <i class="fas fa-arrow-left me-2"></i>Back
+                                    </button>
+                                    <button type="submit" class="btn btn-success btn-lg">
+                                        <i class="fas fa-check me-2"></i>Complete Registration
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Terms of Service</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Terms of Service content here...</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">I Understand</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Privacy Modal -->
+<div class="modal fade" id="privacyModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Privacy Policy</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Privacy Policy content here...</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">I Understand</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #e9ecef;
+            z-index: 0;
+        }
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: #6c757d;
+            transition: all 0.3s ease;
+        }
+        .step.active .step-circle,
+        .step.completed .step-circle {
+            background: #0d6efd;
+            color: white;
+        }
+        .step-label {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+        .step.active .step-label,
+        .step.completed .step-label {
+            color: #0d6efd;
+            font-weight: 600;
+        }
+        .upload-area {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .upload-area:hover {
+            border-color: #0d6efd !important;
+            background: #f8f9fa;
+        }
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+        }
+    </style>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function updateProgress() {
+            document.querySelectorAll('.step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index + 1 < currentStep) {
+                    step.classList.add('completed');
+                } else if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                }
+            });
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.add('d-none'));
+            document.getElementById(`step${step}`).classList.remove('d-none');
+            currentStep = step;
+            updateProgress();
+            updateReview();
+        }
+
+        function nextStep(step) {
+            if (step <= totalSteps) {
+                // Validate current step
+                if (validateStep(currentStep)) {
+                    showStep(step);
+                }
+            }
+        }
+
+        function prevStep(step) {
+            showStep(step);
+        }
+
+        function validateStep(step) {
+            const currentStepEl = document.getElementById(`step${step}`);
+            const inputs = currentStepEl.querySelectorAll('input[required], select[required]');
+            let valid = true;
+            inputs.forEach(input => {
+                if (!input.value) {
+                    valid = false;
+                    input.classList.add('is-invalid');
+                } else {
+                    input.classList.remove('is-invalid');
+                }
+            });
+            return valid;
+        }
+
+        function updateReview() {
+            document.getElementById('reviewCompanyName').textContent = document.querySelector('[name="CompanyName"]').value;
+            document.getElementById('reviewRegistrationNumber').textContent = document.querySelector('[name="RegistrationNumber"]').value;
+            document.getElementById('reviewIndustry').textContent = document.querySelector('[name="Industry"]').value;
+            document.getElementById('reviewAdminEmail').textContent = document.querySelector('[name="AdminEmail"]').value;
+            document.getElementById('reviewAdminName').textContent = document.querySelector('[name="FirstName"]').value + ' ' + document.querySelector('[name="LastName"]').value;
+            document.getElementById('reviewVerificationType').textContent = document.querySelector('[name="VoterVerificationType"]').value;
+        }
+
+        // Logo upload
+        document.getElementById('logoUploadArea').addEventListener('click', () => {
+            document.getElementById('logoInput').click();
+        });
+
+        document.getElementById('logoInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('logoPreview');
+                    preview.src = e.target.result;
+                    preview.classList.remove('d-none');
+                    document.querySelector('.upload-content').classList.add('d-none');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Drag and drop
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            document.getElementById('logoUploadArea').addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        document.getElementById('logoUploadArea').addEventListener('drop', function(e) {
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                document.getElementById('logoInput').files = e.dataTransfer.files;
+                const event = new Event('change');
+                document.getElementById('logoInput').dispatchEvent(event);
+            }
+        });
+
+        // Password strength
+        document.querySelector('[name="Password"]').addEventListener('input', function() {
+            const strength = calculatePasswordStrength(this.value);
+            document.querySelector('.progress-bar').style.width = strength + '%';
+            document.querySelector('.progress-bar').className = 'progress-bar bg-' + 
+                (strength < 30 ? 'danger' : strength < 60 ? 'warning' : 'success');
+        });
+
+        function calculatePasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 8) strength += 25;
+            if (/[A-Z]/.test(password)) strength += 25;
+            if (/[0-9]/.test(password)) strength += 25;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+            return strength;
+        }
+    </script>
+}

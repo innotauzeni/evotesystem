@@ -1,0 +1,214 @@
+@model EVote.Application.DTOs.CandidateDtos.CandidateDto
+
+@{
+    ViewData["Title"] = "Candidate Details";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-1">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Candidate")">Candidates</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">@Model.FirstName @Model.LastName</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="btn-group">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                <i class="bi bi-pencil me-2"></i>Edit
+            </a>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-2"></i>Back
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-body text-center p-4">
+                    <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "/images/default-avatar.png" : Model.ImageUrl)" 
+                         alt="@Model.FirstName @Model.LastName" 
+                         class="rounded-circle mb-3 border border-3 border-primary"
+                         style="width: 150px; height: 150px; object-fit: cover;" />
+                    <h4 class="mb-1">@Model.FirstName @Model.LastName</h4>
+                    <p class="text-muted mb-3">@Model.Position</p>
+                    <div class="d-flex justify-content-center gap-2 mb-3">
+                        <span class="badge bg-primary fs-6">@Model.PartyName</span>
+                    </div>
+                    <div class="d-flex justify-content-center gap-3">
+                        @if (!string.IsNullOrEmpty(Model.Twitter))
+                        {
+                            <a href="@Model.Twitter" target="_blank" class="text-decoration-none">
+                                <i class="bi bi-twitter-x fs-5"></i>
+                            </a>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Facebook))
+                        {
+                            <a href="@Model.Facebook" target="_blank" class="text-decoration-none">
+                                <i class="bi bi-facebook fs-5"></i>
+                            </a>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Instagram))
+                        {
+                            <a href="@Model.Instagram" target="_blank" class="text-decoration-none">
+                                <i class="bi bi-instagram fs-5"></i>
+                            </a>
+                        }
+                    </div>
+                </div>
+                <div class="card-footer bg-white py-3">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <h5 class="mb-0 text-primary">@Model.TotalVotes</h5>
+                            <small class="text-muted">Votes</small>
+                        </div>
+                        <div class="col-4">
+                            <h5 class="mb-0 text-success">@(Model.IsApproved ? "Yes" : "Pending")</h5>
+                            <small class="text-muted">Approved</small>
+                        </div>
+                        <div class="col-4">
+                            <h5 class="mb-0 text-info">@Model.ElectionName</h5>
+                            <small class="text-muted">Election</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 rounded-3 mt-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 text-primary">
+                        <i class="bi bi-person-vcard me-2"></i>Contact Info
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-light rounded-circle p-2 me-3">
+                            <i class="bi bi-envelope text-primary"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted d-block">Email</small>
+                            <a href="mailto:@Model.Email" class="text-decoration-none">@Model.Email</a>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="bg-light rounded-circle p-2 me-3">
+                            <i class="bi bi-telephone text-primary"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted d-block">Phone</small>
+                            <span>@(string.IsNullOrEmpty(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="card shadow-sm border-0 rounded-3">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 text-primary">
+                                <i class="bi bi-chat-quote me-2"></i>Campaign Manifesto
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-0">@(string.IsNullOrEmpty(Model.Manifesto) ? "No manifesto provided." : Model.Manifesto)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0 rounded-3 h-100">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 text-primary">
+                                <i class="bi bi-mortarboard me-2"></i>Educational Qualifications
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            @(string.IsNullOrEmpty(Model.Qualifications) 
+                                ? "<p class='text-muted mb-0'>No qualifications listed.</p>" 
+                                : Model.Qualifications)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0 rounded-3 h-100">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 text-primary">
+                                <i class="bi bi-briefcase me-2"></i>Professional Background
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            @(string.IsNullOrEmpty(Model.ProfessionalBackground) 
+                                ? "<p class='text-muted mb-0'>No background listed.</p>" 
+                                : Model.ProfessionalBackground)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card shadow-sm border-0 rounded-3">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 text-primary">
+                                <i class="bi bi-globe me-2"></i>Political History
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            @(string.IsNullOrEmpty(Model.PoliticalHistory) 
+                                ? "<p class='text-muted mb-0'>No political history listed.</p>" 
+                                : Model.PoliticalHistory)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0 rounded-3 h-100">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 text-primary">
+                                <i class="bi bi-trophy me-2"></i>Key Achievements
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            @(string.IsNullOrEmpty(Model.Achievements) 
+                                ? "<p class='text-muted mb-0'>No achievements listed.</p>" 
+                                : Model.Achievements)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0 rounded-3 h-100">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 text-primary">
+                                <i bi-clock-history me-2"></i>Campaign Timeline
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="d-flex justify-content-between py-2 border-bottom">
+                                    <span class="text-muted">Created</span>
+                                    <span>@Model.CreatedAt.ToString("dd MMM yyyy")</span>
+                                </li>
+                                <li class="d-flex justify-content-between py-2 border-bottom">
+                                    <span class="text-muted">Last Updated</span>
+                                    <span>@(Model.UpdatedAt != null ? Model.UpdatedAt.Value.ToString("dd MMM yyyy") : "Never")</span>
+                                </li>
+                                <li class="d-flex justify-content-between py-2">
+                                    <span class="text-muted">Registration Status</span>
+                                    <span class="badge @(Model.IsApproved ? "bg-success" : "bg-warning")">
+                                        @(Model.IsApproved ? "Approved" : "Pending Approval")
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

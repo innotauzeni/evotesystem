@@ -1,0 +1,160 @@
+@model CreateVoteDto
+
+@{
+    ViewData["Title"] = "Cast Vote";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-white py-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                            <i class="bi bi-check-square text-primary fs-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-0 text-primary">Cast Your Vote</h4>
+                            <p class="text-muted small mb-0">Make your voice heard in this election</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="bi bi-check-circle me-2"></i>
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="ElectionId" class="form-label fw-semibold">Select Election</label>
+                                    <select asp-for="ElectionId" class="form-select form-select-lg" asp-items="ViewBag.Elections">
+                                        <option value="">-- Choose an Election --</option>
+                                    </select>
+                                    <span asp-validation-for="ElectionId" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="CandidateId" class="form-label fw-semibold">Select Candidate</label>
+                                    <select asp-for="CandidateId" class="form-select form-select-lg" id="candidatesSelect">
+                                        <option value="">-- Choose a Candidate --</option>
+                                    </select>
+                                    <span asp-validation-for="CandidateId" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="candidateInfo" class="card bg-light border-0 rounded-3 mb-4" style="display: none;">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-3 text-center">
+                                        <img id="candidateImage" src="" alt="Candidate" class="rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                                    </div>
+                                    <div class="col-md-9">
+                                        <h5 id="candidateName" class="mb-2"></h5>
+                                        <p id="candidateParty" class="text-muted mb-2"></p>
+                                        <p id="candidateQualification" class="small mb-0"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info mb-4">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-info-circle fs-5 me-2"></i>
+                                <div>
+                                    <strong>Confirmation Required</strong>
+                                    <p class="mb-0 small">Your vote will be verified against your company records. Please ensure your profile information is up to date.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="confirmVote" required>
+                            <label class="form-check-label" for="confirmVote">
+                                I confirm that I am casting this vote freely and without coercion. I understand that my vote will be verified against my company's employee records.
+                            </label>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg px-5" id="submitBtn" disabled>
+                                <i class="bi bi-check-circle me-2"></i>Submit Vote
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                                <i class="bi bi-arrow-left me-2"></i>Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('confirmVote').addEventListener('change', function() {
+            document.getElementById('submitBtn').disabled = !this.checked;
+        });
+
+        document.getElementById('ElectionId').addEventListener('change', function() {
+            const electionId = this.value;
+            const candidatesSelect = document.getElementById('candidatesSelect');
+            const candidateInfo = document.getElementById('candidateInfo');
+
+            candidatesSelect.innerHTML = '<option value="">-- Choose a Candidate --</option>';
+            candidateInfo.style.display = 'none';
+
+            if (electionId) {
+                fetch(`/Vote/GetCandidatesByElection?electionId=${electionId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        data.forEach(candidate => {
+                            const option = document.createElement('option');
+                            option.value = candidate.id;
+                            option.textContent = candidate.name;
+                            candidatesSelect.appendChild(option);
+                        });
+                    });
+            }
+        });
+
+        document.getElementById('candidatesSelect').addEventListener('change', function() {
+            const candidateId = this.value;
+            const candidateInfo = document.getElementById('candidateInfo');
+
+            if (candidateId) {
+                fetch(`/Vote/GetCandidateDetails?id=${candidateId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('candidateImage').src = data.imageUrl || '/images/default-candidate.png';
+                        document.getElementById('candidateName').textContent = data.name;
+                        document.getElementById('candidateParty').textContent = data.party || 'Independent';
+                        document.getElementById('candidateQualification').textContent = data.qualification || '';
+                        candidateInfo.style.display = 'block';
+                    });
+            } else {
+                candidateInfo.style.display = 'none';
+            }
+        });
+    </script>
+}

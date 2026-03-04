@@ -1,0 +1,350 @@
+@{
+    ViewData["Title"] = "Manage Voters";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Voters</h1>
+        <button class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm" onclick="showImportVotersModal()">
+            <i class="fas fa-file-import fa-sm text-white-50 me-2"></i>Import Voters
+        </button>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Voters</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalVoters">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-left-success shadow h-100 py-<div class="card2">
+                -body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Verified</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="verifiedVoters">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Pending Verification</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="pendingVoters">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-clock fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Have Voted</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="votedVoters">0</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-vote-yea fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h6 class="m-0 font-weight-bold text-primary">All Voters</h6>
+                </div>
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <input type="text" id="voterSearch" class="form-control form-control-sm" placeholder="Search voters...">
+                        <select id="companyFilter" class="form-select form-select-sm" style="max-width: 200px;">
+                            <option value="">All Companies</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="votersTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Company</th>
+                            <th>Employee ID</th>
+                            <th>Status</th>
+                            <th>Voted</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Import Voters Modal -->
+<div class="modal fade" id="importVotersModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Import Voters</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="importVotersForm" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Select Company</label>
+                        <select name="companyId" class="form-select" required>
+                            <option value="">Select Company</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Upload CSV File</label>
+                        <input type="file" name="file" class="form-control" accept=".csv" required>
+                        <div class="form-text">CSV should contain: FirstName, LastName, Email, EmployeeID, Department</div>
+                    </div>
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-info-circle me-2"></i>CSV Format</h6>
+                        <pre class="mb-0">FirstName,LastName,Email,EmployeeID,Department
+John,Doe,john@company.com,EMP001,Engineering
+Jane,Smith,jane@company.com,EMP002,Marketing</pre>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="importVoters()">
+                    <i class="fas fa-upload me-2"></i>Import
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Voter Details Modal -->
+<div class="modal fade" id="voterDetailsModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Voter Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="voterDetailsContent">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            loadVoterStats();
+            loadCompaniesForFilter();
+            loadVoters();
+            
+            $('#voterSearch').on('keyup', function() {
+                $('#votersTable').DataTable().search($(this).val()).draw();
+            });
+            
+            $('#companyFilter').on('change', function() {
+                $('#votersTable').DataTable().column(3).search($(this).val()).draw();
+            });
+        });
+
+        function loadVoterStats() {
+            $.get('/api/voters/stats', function(stats) {
+                $('#totalVoters').text(stats.total);
+                $('#verifiedVoters').text(stats.verified);
+                $('#pendingVoters').text(stats.pending);
+                $('#votedVoters').text(stats.voted);
+            });
+        }
+
+        function loadCompaniesForFilter() {
+            $.get('/api/companies', function(companies) {
+                $.each(companies, function(i, company) {
+                    $('#companyFilter, select[name="companyId"]').append(
+                        `<option value="${company.name}">${company.name}</option>`
+                    );
+                });
+            });
+        }
+
+        function loadVoters() {
+            $('#votersTable').DataTable({
+                ajax: {
+                    url: '/api/voters',
+                    dataSrc: ''
+                },
+                columns: [
+                    {
+                        data: 'profileImage',
+                        render: function(data) {
+                            return data 
+                                ? `<img src="${data}" class="rounded-circle" width="40" height="40" alt="Profile">`
+                                : `<div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:40px;height:40px;"><i class="fas fa-user"></i></div>`;
+                        }
+                    },
+                    { data: 'fullName' },
+                    { data: 'email' },
+                    { data: 'companyName' },
+                    { data: 'employeeId' },
+                    { 
+                        data: 'isVerified',
+                        render: function(data) {
+                            return data 
+                                ? '<span class="badge bg-success">Verified</span>' 
+                                : '<span class="badge bg-warning">Pending</span>';
+                        }
+                    },
+                    {
+                        data: 'hasVoted',
+                        render: function(data) {
+                            return data 
+                                ? '<span class="badge bg-info">Voted</span>' 
+                                : '<span class="badge bg-secondary">Not Voted</span>';
+                        }
+                    },
+                    {
+                        data: 'id',
+                        render: function(data, type, row) {
+                            return `
+                                <div class="btn-group" role="group">
+                                    <button class="btn btn-sm btn-info" onclick="viewVoter('${data}')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-success" onclick="verifyVoter('${data}')" ${row.isVerified ? 'disabled' : ''}>
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-primary" onclick="sendVerification('${data}')" ${row.isVerified ? 'disabled' : ''}>
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            `;
+                        }
+                    }
+                ]
+            });
+        }
+
+        function showImportVotersModal() {
+            $('#importVotersModal').modal('show');
+        }
+
+        function importVoters() {
+            var formData = new FormData($('#importVotersForm')[0]);
+            
+            $.ajax({
+                url: '/api/voters/import',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    $('#importVotersModal').modal('hide');
+                    $('#votersTable').DataTable().ajax.reload();
+                    loadVoterStats();
+                    toastr.success(`Successfully imported ${response.importedCount} voters!`);
+                },
+                error: function(xhr) {
+                    toastr.error('Failed to import voters: ' + xhr.responseText);
+                }
+            });
+        }
+
+        function viewVoter(id) {
+            $.get(`/api/voters/${id}`, function(voter) {
+                let html = `
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            ${voter.profileImage 
+                                ? `<img src="${voter.profileImage}" class="rounded-circle mb-3" width="150" height="150" alt="Profile">`
+                                : `<div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3" style="width:150px;height:150px;font-size:60px;"><i class="fas fa-user"></i></div>`
+                            }
+                            <h5>${voter.fullName}</h5>
+                            <p class="text-muted">${voter.email}</p>
+                            ${voter.isVerified 
+                                ? '<span class="badge bg-success"><i class="fas fa-check me-1"></i>Verified</span>' 
+                                : '<span class="badge bg-warning"><i class="fas fa-clock me-1"></i>Pending Verification</span>'
+                            }
+                        </div>
+                        <div class="col-md-8">
+                            <h6 class="text-muted">Personal Information</h6>
+                            <table class="table table-sm">
+                                <tr><td><strong>Employee ID:</strong></td><td>${voter.employeeId}</td></tr>
+                                <tr><td><strong>Department:</strong></td><td>${voter.department || 'N/A'}</td></tr>
+                                <tr><td><strong>Job Title:</strong></td><td>${voter.jobTitle || 'N/A'}</td></tr>
+                                <tr><td><strong>Phone:</strong></td><td>${voter.phoneNumber || 'N/A'}</td></tr>
+                            </table>
+                            
+                            <h6 class="text-muted mt-3">Company Information</h6>
+                            <table class="table table-sm">
+                                <tr><td><strong>Company:</strong></td><td>${voter.companyName}</td></tr>
+                                <tr><td><strong>Join Date:</strong></td><td>${voter.companyJoinDate ? new Date(voter.companyJoinDate).toLocaleDateString() : 'N/A'}</td></tr>
+                            </table>
+                            
+                            <h6 class="text-muted mt-3">Voting Information</h6>
+                            <table class="table table-sm">
+                                <tr><td><strong>Registration Date:</strong></td><td>${new Date(voter.registrationDate).toLocaleDateString()}</td></tr>
+                                <tr><td><strong>Has Voted:</strong></td><td>${voter.hasVoted ? 'Yes' : 'No'}</td></tr>
+                                ${voter.voteDate ? `<tr><td><strong>Vote Date:</strong></td><td>${new Date(voter.voteDate).toLocaleString()}</td></tr>` : ''}
+                            </table>
+                        </div>
+                    </div>
+                `;
+                $('#voterDetailsContent').html(html);
+                $('#voterDetailsModal').modal('show');
+            });
+        }
+
+        function verifyVoter(id) {
+            if(confirm('Are you sure you want to verify this voter?')) {
+                $.post(`/api/voters/${id}/verify`, function() {
+                    $('#votersTable').DataTable().ajax.reload();
+                    loadVoterStats();
+                    toastr.success('Voter verified successfully!');
+                });
+            }
+        }
+
+        function sendVerification(id) {
+            $.post(`/api/voters/${id}/send-verification`, function() {
+                toastr.success('Verification email sent!');
+            });
+        }
+    </script>
+}

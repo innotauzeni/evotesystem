@@ -1,0 +1,206 @@
+@model EVote.Application.DTOs.CandidateDtos.CandidateDto
+@{
+    ViewData["Title"] = "Edit Candidate";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Edit Candidate</h3>
+                </div>
+                <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                    <div class="card-body">
+                        <input asp-for="Id" type="hidden" />
+                        <input asp-for="ElectionId" type="hidden" />
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Name" class="form-label">Full Name</label>
+                                    <input asp-for="Name" class="form-control" placeholder="Enter candidate's full name" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="CurrentPosition" class="form-label">Current Position</label>
+                                    <input asp-for="CurrentPosition" class="form-control" placeholder="e.g., CEO, Director, Manager" />
+                                    <span asp-validation-for="CurrentPosition" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Description" class="form-label">Description</label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Brief description of the candidate"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="HighestQualification" class="form-label">Highest Qualification</label>
+                                    <input asp-for="HighestQualification" class="form-control" placeholder="e.g., MBA, PhD, Bachelor's Degree" />
+                                    <span asp-validation-for="HighestQualification" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Institution" class="form-label">Institution</label>
+                                    <input asp-for="Institution" class="form-control" placeholder="University or institution name" />
+                                    <span asp-validation-for="Institution" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="GraduationYear" class="form-label">Graduation Year</label>
+                                    <input asp-for="GraduationYear" class="form-control" type="number" min="1950" max="2030" />
+                                    <span asp-validation-for="GraduationYear" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="CurrentOrganization" class="form-label">Current Organization</label>
+                                    <input asp-for="CurrentOrganization" class="form-control" placeholder="Current employer or organization" />
+                                    <span asp-validation-for="CurrentOrganization" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="YearsOfExperience" class="form-label">Years of Experience</label>
+                                    <input asp-for="YearsOfExperience" class="form-control" type="number" min="0" max="50" />
+                                    <span asp-validation-for="YearsOfExperience" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="PoliticalAffiliation" class="form-label">Political Affiliation</label>
+                                    <input asp-for="PoliticalAffiliation" class="form-control" placeholder="Political party or affiliation" />
+                                    <span asp-validation-for="PoliticalAffiliation" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="ProfessionalBackground" class="form-label">Professional Background</label>
+                            <textarea asp-for="ProfessionalBackground" class="form-control" rows="3" placeholder="Detailed professional background and experience"></textarea>
+                            <span asp-validation-for="ProfessionalBackground" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="PreviousPositions" class="form-label">Previous Positions</label>
+                            <textarea asp-for="PreviousPositions" class="form-control" rows="2" placeholder="Previous roles and positions held"></textarea>
+                            <span asp-validation-for="PreviousPositions" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Achievements" class="form-label">Key Achievements</label>
+                            <textarea asp-for="Achievements" class="form-control" rows="3" placeholder="Notable achievements and accomplishments"></textarea>
+                            <span asp-validation-for="Achievements" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="VisionStatement" class="form-label">Vision Statement</label>
+                            <textarea asp-for="VisionStatement" class="form-control" rows="3" placeholder="Candidate's vision and goals"></textarea>
+                            <span asp-validation-for="VisionStatement" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="CampaignSlogan" class="form-label">Campaign Slogan</label>
+                                    <input asp-for="CampaignSlogan" class="form-control" placeholder="Campaign slogan or motto" />
+                                    <span asp-validation-for="CampaignSlogan" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="WebsiteUrl" class="form-label">Website URL</label>
+                                    <input asp-for="WebsiteUrl" class="form-control" type="url" placeholder="https://candidate-website.com" />
+                                    <span asp-validation-for="WebsiteUrl" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="SocialMediaLinks" class="form-label">Social Media Links</label>
+                            <textarea asp-for="SocialMediaLinks" class="form-control" rows="2" placeholder="Social media profiles (JSON format or comma-separated)"></textarea>
+                            <span asp-validation-for="SocialMediaLinks" class="text-danger"></span>
+                            <small class="form-text text-muted">Example: {"twitter": "M", "facebook": "/profile", "linkedin": "/in/profile"}</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Current Photo</label>
+                            <div class="mb-2">
+                                @if (!string.IsNullOrEmpty(Model.PhotoUrl))
+                                {
+                                    <img src="@Model.PhotoUrl" alt="Current photo" class="img-thumbnail" style="max-width: 150px; max-height: 150px;" />
+                                }
+                                else
+                                {
+                                    <div class="alert alert-info">No photo uploaded</div>
+                                }
+                            </div>
+                            <input type="file" class="form-control" name="photo" accept="image/*" />
+                            <small class="form-text text-muted">Upload a new photo to replace the current one. Supported formats: JPG, PNG, GIF</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Status" class="form-label">Status</label>
+                            <select asp-for="Status" class="form-control">
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                                <option value="Withdrawn">Withdrawn</option>
+                            </select>
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Update Candidate
+                        </button>
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <a asp-action="Index" asp-route-electionId="@Model.ElectionId" class="btn btn-outline-secondary">
+                            <i class="fas fa-list"></i> Back to List
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        $(document).ready(function() {
+            // Set current year as max for graduation year
+            var currentYear = new Date().getFullYear();
+            $('#GraduationYear').attr('max', currentYear);
+            
+            // Preview uploaded image
+            $('input[name="photo"]').on('change', function(e) {
+                var file = e.target.files[0];
+                if (file) {
+                    var reader = new FileReader();
+                    reader.onload = function(e) {
+                        var preview = '<img src="' + e.target.result + '" alt="Preview" class="img-thumbnail mt-2" style="max-width: 150px; max-height: 150px;" />';
+                        $(this).parent().find('.img-thumbnail').after(preview);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+    </script>
+}

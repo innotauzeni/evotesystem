@@ -1,0 +1,90 @@
+@model EVote.Application.DTOs.QuotationDtos.CreateQuotationDto
+
+@{
+    ViewData["Title"] = "Create Quotation";
+}
+
+<div class="container">
+    <h1 class="mb-4">Create Quotation</h1>
+    
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="CompanyId" class="form-label">Company</label>
+                <select asp-for="CompanyId" class="form-select" asp-items="ViewBag.Companies">
+                    <option value="">Select Company</option>
+                </select>
+                <span asp-validation-for="CompanyId" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <label asp-for="Title" class="form-label">Title</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="ValidUntil" class="form-label">Valid Until</label>
+                <input asp-for="ValidUntil" type="date" class="form-control" />
+                <span asp-validation-for="ValidUntil" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <label asp-for="SubscriptionMonths" class="form-label">Subscription Months</label>
+                <input asp-for="SubscriptionMonths" type="number" class="form-control" min="1" value="1" />
+                <span asp-validation-for="SubscriptionMonths" class="text-danger"></span>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="EstimatedVoterCount" class="form-label">Estimated Voter Count</label>
+                <input asp-for="EstimatedVoterCount" type="number" class="form-control" />
+                <span asp-validation-for="EstimatedVoterCount" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <label asp-for="EstimatedElectionCount" class="form-label">Estimated Election Count</label>
+                <input asp-for="EstimatedElectionCount" type="number" class="form-control" />
+                <span asp-validation-for="EstimatedElectionCount" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <label asp-for="TaxRate" class="form-label">Tax Rate (%)</label>
+                <input asp-for="TaxRate" type="number" class="form-control" step="0.01" min="0" />
+                <span asp-validation-for="TaxRate" class="text-danger"></span>
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label asp-for="Notes" class="form-label">Notes</label>
+            <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+            <span asp-validation-for="Notes" class="text-danger"></span>
+        </div>
+        
+        <div class="mb-3">
+            <label asp-for="TermsAndConditions" class="form-label">Terms and Conditions</label>
+            <textarea asp-for="TermsAndConditions" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="TermsAndConditions" class="text-danger"></span>
+        </div>
+        
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Create Quotation</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

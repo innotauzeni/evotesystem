@@ -1,0 +1,174 @@
+@model IEnumerable<EVote.Application.DTOs.CandidateDtos.CandidateDto>
+
+@{
+    ViewData["Title"] = "Cast Your Vote";
+    var election = ViewBag.Election as EVote.Application.DTOs.ElectionDtos.ElectionDto;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">
+                        <i class="bi bi-box-arrow-in-right"></i> Cast Your Vote
+                    </h4>
+                    <span class="badge bg-light text-primary">@election?.Name</span>
+                </div>
+            </div>
+            <div class="card-body">
+                @if (election != null)
+                {
+                    <div class="alert alert-info mb-4">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Election:</strong> @election.Name<br />
+                        <strong>Description:</strong> @election.Description<br />
+                        <strong>Ends:</strong> @election.EndDate.ToString("MMM dd, yyyy HH:mm")
+                    </div>
+                }
+
+                <div class="row">
+                    @foreach (var candidate in Model)
+                    {
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card h-100 candidate-card" data-candidate-id="@candidate.Id">
+                                <div class="card-body text-center">
+                                    @if (!string.IsNullOrEmpty(candidate.ImageUrl))
+                                    {
+                                        <img src="@candidate.ImageUrl" alt="@candidate.FullName" 
+                                             class="rounded-circle mb-3" 
+                                             style="width: 120px; height: 120px; object-fit: cover; border: 4px solid #e9ecef;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" 
+                                             style="width: 120px; height: 120px; font-size: 2.5rem;">
+                                            <i class="bi bi-person-fill"></i>
+                                        </div>
+                                    }
+                                    
+                                    <h5 class="card-title">@candidate.FullName</h5>
+                                    <p class="text-muted small">@candidate.Party</p>
+                                    
+                                    @if (!string.IsNullOrEmpty(candidate.Qualification))
+                                    {
+                                        <p class="small text-muted">
+                                            <i class="bi bi-mortarboard"></i> @candidate.Qualification
+                                        </p>
+                                    }
+
+                                    <div class="candidate-details mt-3 text-start">
+                                        @if (!string.IsNullOrEmpty(candidate.Background))
+                                        {
+                                            <small class="text-muted">
+                                                <strong>Background:</strong> @(candidate.Background.Length > 100 ? candidate.Background.Substring(0, 100) + "..." : candidate.Background)
+                                            </small>
+                                        }
+                                    </div>
+
+                                    @if (!string.IsNullOrEmpty(candidate.History))
+                                    {
+                                        <div class="mt-2">
+                                            <small class="text-muted">
+                                                <strong>History:</strong> @(candidate.History.Length > 80 ? candidate.History.Substring(0, 80) + "..." : candidate.History)
+                                            </small>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="card-footer bg-white border-top-0">
+                                    <button type="button" class="btn btn-outline-primary w-100 select-candidate-btn" 
+                                            data-candidate-id="@candidate.Id" 
+                                            data-candidate-name="@candidate.FullName">
+                                        <i class="bi bi-check-circle"></i> Select This Candidate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <form id="voteForm" asp-action="SubmitVote" method="post" class="mt-4">
+                    <input type="hidden" id="selectedCandidateId" name="candidateId" />
+                    <input type="hidden" name="electionId" value="@election?.Id" />
+                    
+                    <div class="alert alert-warning d-none" id="confirmationAlert">
+                        <h5><i class="bi bi-exclamation-triangle"></i> Confirm Your Vote</h5>
+                        <p>You have selected: <strong id="selectedCandidateName"></strong></p>
+                        <p class="mb-3">This action cannot be undone. Are you sure you want to cast this vote?</p>
+                        
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-secondary" id="cancelVoteBtn">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </button>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Confirm Vote
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .candidate-card {
+        transition: all 0.3s ease;
+        border: 2px solid #e9ecef;
+    }
+
+    .candidate-card:hover {
+        border-color: #0d6efd;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+
+    .candidate-card.selected {
+        border-color: #198754;
+        background-color: #f8fdf9;
+    }
+
+    .select-candidate-btn.selected {
+        background-color: #198754;
+        border-color: #198754;
+        color: white;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            let selectedCandidateId = null;
+
+            $('.select-candidate-btn').click(function () {
+                const candidateId = $(this).data('candidate-id');
+                const candidateName = $(this).data('candidate-name');
+
+                // Remove previous selection
+                $('.candidate-card').removeClass('selected');
+                $('.select-candidate-btn').removeClass('selected').html('<i class="bi bi-check-circle"></i> Select This Candidate');
+
+                // Add new selection
+                $(this).closest('.candidate-card').addClass('selected');
+                $(this).addClass('selected').html('<i class="bi bi-check-circle-fill"></i> Selected');
+
+                selectedCandidateId = candidateId;
+                $('#selectedCandidateId').val(candidateId);
+                $('#selectedCandidateName').text(candidateName);
+                $('#confirmationAlert').removeClass('d-none');
+
+                // Scroll to confirmation
+                $('html, body').animate({
+                    scrollTop: $('#confirmationAlert').offset().top - 100
+                }, 500);
+            });
+
+            $('#cancelVoteBtn').click(function () {
+                $('#confirmationAlert').addClass('d-none');
+                $('.candidate-card').removeClass('selected');
+                $('.select-candidate-btn').removeClass('selected').html('<i class="bi bi-check-circle"></i> Select This Candidate');
+                selectedCandidateId = null;
+                $('#selectedCandidateId').val('');
+            });
+        });
+    </script>
+}

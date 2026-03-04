@@ -1,0 +1,107 @@
+@model IEnumerable<EVote.Core.Entities.CompanyFolder>
+
+@{
+    ViewData["Title"] = "Storage Management";
+    Layout = "_Layout";
+}
+
+<div class="container">
+    <h1 class="mb-4">Storage Management</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-building me-2"></i>Companies</h5>
+                    <p class="card-text">@Model.Count() company folders</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-folder me-2"></i>Total Folders</h5>
+                    <p class="card-text">@Model.Count() folders</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-hdd me-2"></i>Storage Used</h5>
+                    <p class="card-text">@Model.Sum(f => f.TotalSizeBytes) bytes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Company Folders</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Folder Name</th>
+                            <th>Company</th>
+                            <th>Type</th>
+                            <th>Files</th>
+                            <th>Size</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var folder in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <i class="bi bi-folder text-warning me-2"></i>
+                                    @folder.Name
+                                </td>
+                                <td>@folder.CompanyId</td>
+                                <td>
+                                    <span class="badge bg-secondary">@folder.FolderType</span>
+                                </td>
+                                <td>@folder.FileCount</td>
+                                <td>@FormatBytes(folder.TotalSizeBytes)</td>
+                                <td>
+                                    @if (folder.IsActive)
+                                    {
+                                        <span class="badge bg-success">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Inactive</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="Browse" asp-route-companyId="@folder.CompanyId" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-folder-open"></i> Browse
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    string FormatBytes(long bytes)
+    {
+        string[] sizes = { "B", "KB", "MB", "GB", "TB" };
+        double len = bytes;
+        int order = 0;
+        while (len >= 1024 && order < sizes.Length - 1)
+        {
+            order++;
+            len /= 1024;
+        }
+        return $"{len:0.##} {sizes[order]}";
+    }
+}

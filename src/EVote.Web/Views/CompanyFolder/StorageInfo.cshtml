@@ -1,0 +1,116 @@
+@model EVote.Application.Services.CompanyStorageInfoDto
+
+@{
+    ViewData["Title"] = "Storage Information";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Storage Information</h1>
+        <a asp-action="Index" asp-route-companyId="@Model.CompanyId" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Folders
+        </a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Storage Summary</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <h2 class="display-4">@Model.TotalStorageFormatted</h2>
+                        <p class="text-muted">Total Storage Used</p>
+                    </div>
+                    <hr>
+                    <dl class="row">
+                        <dt class="col-6">Total Files:</dt>
+                        <dd class="col-6">@Model.TotalFileCount.ToString("N0")</dd>
+                        
+                        <dt class="col-6">Total Folders:</dt>
+                        <dd class="col-6">@Model.FolderCount</dd>
+                        
+                        <dt class="col-6">Storage Limit:</dt>
+                        <dd class="col-6">10 GB</dd>
+                        
+                        <dt class="col-6">Available Space:</dt>
+                        <dd class="col-6 text-success">
+                            @{
+                                var totalBytes = Model.TotalStorageBytes;
+                                var limitBytes = 10L * 1024 * 1024 * 1024;
+                                var availableBytes = Math.Max(0, limitBytes - totalBytes);
+                                var availableFormatted = availableBytes < 1024 ? $"{availableBytes} B" : 
+                                    $"{availableBytes / (1024.0 * 1024 * 1024):0.##} GB";
+                                @availableFormatted
+                            }
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Storage Usage by Folder</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Folder</th>
+                                <th>Files</th>
+                                <th>Size</th>
+                                <th>Usage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var folder in Model.Folders)
+                            {
+                                <tr>
+                                    <td>
+                                        <i class="fas fa-folder text-warning"></i> @folder.Name
+                                    </td>
+                                    <td>@folder.FileCount.ToString("N0")</td>
+                                    <td>@folder.TotalSizeFormatted</td>
+                                    <td>
+                                        @{
+                                            var percentage = Model.TotalStorageBytes > 0 
+                                                ? (folder.TotalSizeBytes * 100.0 / Model.TotalStorageBytes) 
+                                                : 0;
+                                        }
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar" role="progressbar" 
+                                                 style="width: @percentage%;" 
+                                                 aria-valuenow="@percentage" 
+                                                 aria-valuemin="0" 
+                                                 aria-valuemax="100">
+                                                @percentage.ToString("0.##")%
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Storage Usage Tips</h5>
+        </div>
+        <div class="card-body">
+            <ul>
+                <li>Regularly clean up unused files to free up storage space.</li>
+                <li>Compress large files before uploading to save space.</li>
+                <li>Consider using external storage for very large files (videos, archives).</li>
+                <li>Delete old election results and reports that are no longer needed.</li>
+                <li>Monitor storage usage regularly to avoid hitting the limit.</li>
+            </ul>
+        </div>
+    </div>
+</div>

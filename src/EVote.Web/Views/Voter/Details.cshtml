@@ -1,0 +1,103 @@
+@model EVote.Application.DTOs.UserDtos.UserDto
+
+@{
+    ViewData["Title"] = "Voter Details";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-person-vcard text-primary"></i> Voter Details
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-4 text-center">
+                        @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                        {
+                            <img src="@Model.ProfileImageUrl" alt="Profile" class="rounded-circle img-thumbnail" style="width: 150px; height: 150px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 150px; height: 150px; font-size: 3rem;">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                        }
+                    </div>
+                    <div class="col-md-8">
+                        <h3>@Model.FullName</h3>
+                        <p class="text-muted">@Model.Email</p>
+                        <div class="mb-2">
+                            @if (Model.IsVerified)
+                            {
+                                <span class="badge bg-success"><i class="bi bi-check-circle"></i> Verified</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark"><i class="bi bi-clock"></i> Pending Verification</span>
+                            }
+                            @if (Model.HasVoted)
+                            {
+                                <span class="badge bg-info"><i class="bi bi-check-square"></i> Voted</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Personal Information</h5>
+                        <dl class="row">
+                            <dt class="col-sm-4">Employee ID</dt>
+                            <dd class="col-sm-8">@Model.EmployeeId</dd>
+
+                            <dt class="col-sm-4">Department</dt>
+                            <dd class="col-sm-8">@Model.Department</dd>
+
+                            <dt class="col-sm-4">Position</dt>
+                            <dd class="col-sm-8">@Model.Position</dd>
+                        </dl>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Voting Information</h5>
+                        <dl class="row">
+                            <dt class="col-sm-4">Registration Date</dt>
+                            <dd class="col-sm-8">@Model.CreatedAt.ToString("MMM dd, yyyy")</dd>
+
+                            <dt class="col-sm-4">Verification Status</dt>
+                            <dd class="col-sm-8">
+                                @if (Model.VerificationStatus == "Approved")
+                                {
+                                    <span class="text-success">Approved</span>
+                                }
+                                else if (Model.VerificationStatus == "Rejected")
+                                {
+                                    <span class="text-danger">Rejected</span>
+                                }
+                                else
+                                {
+                                    <span class="text-warning">Pending</span>
+                                }
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to List
+                </a>
+                @if (!Model.HasVoted && Model.IsVerified)
+                {
+                    <a asp-action="Vote" asp-route-id="@Model.Id" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Cast Vote
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

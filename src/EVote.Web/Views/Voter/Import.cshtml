@@ -1,0 +1,189 @@
+@model EVote.Application.DTOs.UserDtos.ImportVotersDto
+@{
+    ViewData["Title"] = "Import Voters";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="text-center mb-5">
+                <div class="bg-success bg-gradient rounded-3 p-3 d-inline-block mb-3">
+                    <i class="bi bi-file-earmark-arrow-up text-white" style="font-size: 2rem;"></i>
+                </div>
+                <h2 class="fw-bold mb-2">Import Voters from CSV</h2>
+                <p class="text-muted">Upload a CSV file with voter information. The system will validate and import records.</p>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <form asp-action="Import" method="post" enctype="multipart/form-data" id="importForm">
+                        @Html.AntiForgeryToken()
+                        
+                        <!-- Company Selection -->
+                        <div class="mb-4">
+                            <label asp-for="CompanyId" class="form-label fw-semibold">Import Voters for Company <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="bi bi-building"></i></span>
+                                <select asp-for="CompanyId" class="form-select" asp-items="ViewBag.Companies" required>
+                                    <option value="">Select Company</option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="CompanyId" class="text-danger small"></span>
+                        </div>
+
+                        <!-- File Upload -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">CSV File <span class="text-danger">*</span></label>
+                            <div class="border border-2 border-dashed rounded-3 p-5 text-center bg-light" id="dropZone">
+                                <i class="bi bi-cloud-upload text-primary" style="font-size: 3rem;"></i>
+                                <h5 class="mt-3">Drag and drop your CSV file here</h5>
+                                <p class="text-muted">or click to browse</p>
+                                <input asp-for="File" type="file" class="form-control d-none" accept=".csv" required id="fileInput">
+                                <button type="button" class="btn btn-outline-primary mt-2" onclick="document.getElementById('fileInput').click()">
+                                    <i class="bi bi-folder2-open me-2"></i>Browse Files
+                                </button>
+                                <div class="mt-3" id="fileInfo" style="display: none;">
+                                    <span class="badge bg-success"><i class="bi bi-file-earmark-csv me-1"></i><span id="fileName"></span></span>
+                                </div>
+                            </div>
+                            <span asp-validation-for="File" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Verification Method -->
+                        <div class="mb-4">
+                            <label asp-for="VerificationMethod" class="form-label fw-semibold">Verification Method</label>
+                            <select asp-for="VerificationMethod" class="form-select">
+                                <option value="API">External API Verification (Bulk)</option>
+                                <option value="Manual">Manual Review</option>
+                                <option value="Email">Email Verification</option>
+                            </select>
+                            <div class="form-text">All imported voters will use this verification method. Can be changed later.</div>
+                        </div>
+
+                        <!-- Column Mapping Hint -->
+                        <div class="alert alert-info border-0 mb-4">
+                            <h6 class="alert-heading"><i class="bi bi-info-circle me-2"></i>CSV Format Requirements</h6>
+                            <p class="mb-2 small">Your CSV file should have the following columns (header row required):</p>
+                            <code class="d-block p-2 bg-white rounded small">
+                                FirstName,LastName,Email,Phone,EmployeeId,Department,JobTitle,ExternalVerificationId
+                            </code>
+                            <p class="mb-0 mt-2 small">Columns marked with * are required. All other columns are optional.</p>
+                        </div>
+
+                        <!-- Download Template -->
+                        <div class="mb-4">
+                            <a href="#" class="btn btn-outline-secondary btn-sm" id="downloadTemplate">
+                                <i class="bi bi-download me-1"></i>Download Sample CSV Template
+                            </a>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <a asp-action="Index" class="btn btn-outline-secondary w-100">
+                                    <i class="bi bi-arrow-left me-2"></i>Back to List
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <button type="submit" class="btn btn-success w-100" id="importBtn">
+                                    <i class="bi bi-upload me-2"></i>Import Voters
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Import History -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-clock-history me-2"></i>Recent Import History</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Company</th>
+                                    <th>File Name</th>
+                                    <th>Total</th>
+                                    <th>Success</th>
+                                    <th>Failed</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="importHistoryBody">
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted py-4">No import history available</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // File input change
+            $('#fileInput').change(function () {
+                const file = this.files[0];
+                if (file) {
+                    $('#fileName').text(file.name);
+                    $('#fileInfo').show();
+                }
+            });
+
+            // Drag and drop
+            const dropZone = document.getElementById('dropZone');
+            
+            dropZone.addEventListener('dragover', function (e) {
+                e.preventDefault();
+                dropZone.classList.add('border-primary', 'bg-primary', 'bg-opacity-10');
+            });
+
+            dropZone.addEventListener('dragleave', function (e) {
+                e.preventDefault();
+                dropZone.classList.remove('border-primary', 'bg-primary', 'bg-opacity-10');
+            });
+
+            dropZone.addEventListener('drop', function (e) {
+                e.preventDefault();
+                dropZone.classList.remove('border-primary', 'bg-primary', 'bg-opacity-10');
+                
+                const file = e.dataTransfer.files[0];
+                if (file && file.name.endsWith('.csv')) {
+                    document.getElementById('fileInput').files = e.dataTransfer.files;
+                    $('#fileName').text(file.name);
+                    $('#fileInfo').show();
+                } else {
+                    alert('Please upload a CSV file.');
+                }
+            });
+
+            // Download template
+            $('#downloadTemplate').click(function (e) {
+                e.preventDefault();
+                const csvContent = 'FirstName,LastName,Email,Phone,EmployeeId,Department,JobTitle,ExternalVerificationId\nJohn,Doe,john.doe@company.com,+27123456789,EMP001,Engineering,Software Engineer,EXT001\nJane,Smith,jane.smith@company.com,+27123456790,EMP002,Marketing,Marketing Manager,EXT002';
+                const blob = new Blob([csvContent], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'voter_import_template.csv';
+                a.click();
+                window.URL.revokeObjectURL(url);
+            });
+
+            // Form submission
+            $('#importForm').on('submit', function (e) {
+                const btn = $('#importBtn');
+                btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2"></span>Importing...');
+            });
+        });
+    </script>
+}
